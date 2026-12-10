@@ -1,27 +1,26 @@
-/* Learnings article (Figma 1001:17092). 1000px column, 32px between blocks. */
-.ln-article {
-  --ln-intro-ink: #1f3233; /* Outer Space */
-  --ln-body-ink: #181f1f; /* Woodsmoke */
-  --ln-divider: #e0e0e0;
-
-  display: flex;
-  flex-direction: column;
+/*
+ * Learnings article (Figma 271:42764 "Section - Hero"; dark: 279:41524). 1000px column, 32px between blocks.
+ * All page colours come from the theme tokens in app/globals.css. Figma's light copy colours
+ * (#1f3233 intro, #181f1f body) sit within a shade of --ink, and the dark frame uses --ink for both.
+ */
+/* Page shell is CaseStudyLayout (components/case-study): sidebar contents list + this 1000px column. */
+.ln-page .cs-main {
   gap: 32px;
-  width: 100%;
-  max-width: calc(1000px + 2 * var(--gutter));
-  margin: 0 auto;
-  padding: 160px var(--gutter) 96px;
+  max-width: 1000px;
   overflow-wrap: break-word;
 }
 
-.ln-article strong {
+.ln-page strong {
   font-weight: 700;
 }
-.ln-article .ln-semibold {
-  font-weight: 600;
-}
-.ln-article em {
+.ln-page em {
   font-style: italic;
+}
+
+/* Contents-list targets land below the fixed nav. */
+.ln-header,
+.ln-h2 {
+  scroll-margin-top: 120px;
 }
 
 /* ---------- Header ---------- */
@@ -50,7 +49,7 @@
 .ln-lede {
   font-size: 16px;
   line-height: 22px;
-  color: var(--ln-intro-ink);
+  color: var(--ink);
 }
 
 .ln-tags {
@@ -76,17 +75,20 @@
   color: var(--ink);
   white-space: nowrap;
 }
+/* Dark frame: tag outline is a faint hairline (#eee at 17%) rather than the text colour. */
+:root[data-theme="dark"] .ln-tag {
+  border-color: var(--border-strong);
+}
 
-/* Byline between two 1px rules. */
+/* Byline row under a 1px rule, 12px below it (Figma 271:42777: #e0e0e0 light, #1e201f dark). */
 .ln-byline {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   column-gap: 20px;
   row-gap: 8px;
-  padding: 12px 0;
-  border-top: 1px solid var(--ln-divider);
-  border-bottom: 1px solid var(--ln-divider);
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
 }
 
 .ln-byline__author {
@@ -155,11 +157,14 @@
 
 /* ---------- Body ---------- */
 
+/* Each section: heading then its text boxes, 16px apart (Figma "Margin" frames). */
 .ln-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  color: var(--ln-body-ink);
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink);
 }
 
 .ln-h2 {
@@ -170,22 +175,19 @@
   letter-spacing: -1px;
 }
 
-.ln-prose {
-  font-size: 16px;
-  line-height: normal;
-}
-
+/* Bold lead-in line inside a text box (Inter Tight SemiBold 16/22). */
 .ln-h3 {
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 16px;
-  line-height: normal;
+  line-height: 22px;
 }
 
-/* Blank line after each lead-in group (Figma empty paragraphs). */
-.ln-group {
-  margin-bottom: 19px;
-  margin-bottom: 1lh;
+/* One Figma text box holding several paragraphs: an empty line (22px) between groups. */
+.ln-text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
 .ln-list {
@@ -194,11 +196,11 @@
   list-style: disc;
 }
 
+.ln-link--italic {
+  font-style: italic;
+}
+
 @media (max-width: 720px) {
-  .ln-article {
-    padding-top: 128px;
-    padding-bottom: 72px;
-  }
   .ln-title {
     font-size: 32px;
     letter-spacing: -1px;

@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import "./nav.css";
 
-const ITEMS = [
+const ITEMS: { label: string; short?: string; href: string }[] = [
   { label: "Home", href: "/" },
-  { label: "About Ebi", href: "/about" },
-  // Switched off for now; the page lives in app/_learnings.
-  // { label: "Learnings", href: "/learnings" },
+  { label: "About Ebi", short: "About", href: "/about" },
+  { label: "Learnings", href: "/learnings" },
+  { label: "Playground", href: "/playground" },
 ];
 
 /** Floating pill nav (Figma "After-Scroll"), fixed at the top of every page. */
@@ -28,7 +28,16 @@ export default function Nav() {
             return (
               <li key={item.label}>
                 <Link href={item.href} className="nav__item" aria-current={active ? "page" : undefined}>
-                  {item.label}
+                  {item.short ? (
+                    <>
+                      <span className="nav__label-long">{item.label}</span>
+                      <span className="nav__label-short" aria-hidden="true">
+                        {item.short}
+                      </span>
+                    </>
+                  ) : (
+                    item.label
+                  )}
                 </Link>
               </li>
             );

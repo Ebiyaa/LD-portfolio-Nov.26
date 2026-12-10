@@ -34,8 +34,6 @@ export default function UpTo() {
             artifacts to give users a tangible experience into DeFi futures depicting what happens when you let agent
             software, enabled by digital identity act for you.
           </p>
-          {/* Hidden while the Learnings page is switched off (app/_learnings). To bring it back,
-              rename app/_learnings to app/learnings, restore the nav item, and uncomment this.
           <p>
             I thought it would stay hypothetical for a few more years until the October 2026 $6bn Binance hack
             happened. I write all about how the study extends into this incident in this post{" "}
@@ -44,10 +42,9 @@ export default function UpTo() {
             </PreviewLink>
             .
           </p>
-          */}
         </div>
       </div>
-      <InfiniteSlider className="home-up-to__slider" aria-label="Photos from the project" speed={30} speedOnHover={10}>
+      <InfiniteSlider className="home-up-to__slider" aria-label="Photos from the project" speed={60} speedOnHover={20}>
         {PHOTOS.map((photo) => (
           <figure key={photo.src} className="home-up-to__card">
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -43,7 +43,7 @@
 
 /* Logo 1: wordmark on white, white ring */
 .hero-actions__photo--1 {
-  box-shadow: 0 0 0 2px #fff;
+  box-shadow: 0 0 0 2px var(--ring-on-paper);
 }
 .hero-actions__photo--1 img {
   left: 11.6%;
@@ -65,7 +65,7 @@
 
 /* Logo 3: rotated mark on white */
 .hero-actions__photo--3 {
-  box-shadow: 0 0 0 1px #fff;
+  box-shadow: 0 0 0 1px var(--ring-on-paper);
 }
 .hero-actions__photo--3 img {
   left: 50%;
@@ -82,7 +82,7 @@
   font-size: 12px;
   line-height: 16.8px;
   letter-spacing: -0.12px;
-  color: #000;
+  color: var(--ink);
 }
 
 .hero-actions__rating-sub {

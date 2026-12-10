@@ -28,6 +28,7 @@ export const SNIPPETS = [
   ".ds-film",
   ".about-featured__frame",
   ".ln-cover",
+  ".playground-card",
 ].join(", ");
 
 /** Text and small UI blocks that fade in. */

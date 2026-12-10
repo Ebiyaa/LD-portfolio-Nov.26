@@ -4,7 +4,7 @@ import HeroActions from "@/components/site/HeroActions";
 import { LINKS } from "@/lib/links";
 import "./hero.css";
 
-/** Home hero (Figma 1:12745). */
+/** Home hero (Figma 271:38110). */
 export default function Hero() {
   return (
     <section className="home-hero">
@@ -29,14 +29,12 @@ export default function Hero() {
             </span>
           </span>
           <span className="home-hero__line">
-            <span className="home-hero__big">a</span>
             <span className="home-hero__pill">UX &amp; Interaction Designer</span>
           </span>
         </h1>
         <p className="home-hero__intro">
           I work as a Senior UX Designer at <PreviewLink {...LINKS.wewire}>WeWire</PreviewLink> , owning B2B platforms
-          and internal trade desk tools that power <strong>$3bn+ transactions</strong> in cross-border payments across
-          100+ countries. I’m currently working on WeWire’s <PreviewLink {...LINKS.mobileApp}>Mobile App</PreviewLink>,
+          and internal trade desk tools that power $3bn+ transactions in cross-border payments across 100+ countries. I’m currently working on WeWire’s <PreviewLink {...LINKS.mobileApp}>Mobile App</PreviewLink>,
           that features its recent <PreviewLink {...LINKS.tokenizedTradeFinance}>Tokenized Trade Finance</PreviewLink>{" "}
           project, bringing trade finance on-chain so businesses can access faster, more transparent funding.
         </p>

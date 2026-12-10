@@ -1,13 +1,39 @@
-/* Design tokens (Figma: "mirafolio" styles). Design width 1512px, 64px gutters. */
+/*
+ * Design tokens (Figma: "mirafolio" styles). Design width 1512px, 64px gutters.
+ * Colours come in two themes: light (default) and dark, switched by data-theme on <html>
+ * (set before paint by the script in app/layout.tsx, toggled by components/site/ThemeToggle).
+ * Dark values are Supabase's dark theme (supabase.com, resolved Nov 2026), the same palette as
+ * the "Supabase · Dark" variables and the "Final · Dark" frames in Figma.
+ * Use these variables for every page colour; app mockups and photos keep their own colours.
+ */
 :root {
-  --ink: #1b202a; /* Mirage */
-  --muted: #3c4048; /* Mako */
-  --paper: #f1f1f3;
-  --card: #fcfcfd; /* Athens Gray */
-  --rule: #c6c7c9;
+  color-scheme: light;
+  /* Text */
+  --ink: #1b202a; /* Mirage: headings, body */
+  --muted: #3c4048; /* Mako: secondary copy */
+  --ink-2: #475467; /* secondary text (meta values, captions) */
+  --ink-3: #667085; /* tertiary text (labels, dates) */
+  --nav-ink: #181f1f;
+  /* Surfaces */
+  --paper: #f1f1f3; /* page */
+  --card: #fcfcfd; /* Athens Gray: cards, nav pill */
+  --surface: #ffffff; /* chips, small raised pills */
+  --surface-2: #f2f4f7; /* insets, hover fills */
+  /* Lines */
+  --rule: #c6c7c9; /* dividers */
+  --border: #eaecf0; /* card outlines */
+  --border-strong: #d0d5dd; /* control outlines */
   --pill-border: #eeeeee;
+  --outline: #000000; /* outline button */
+  /* Accents */
   --green: #17b26a;
+  --link-blue: #2f80ed;
   --btn-dark: linear-gradient(148.28deg, #1a3f2e 0%, #000 100%);
+  --btn-text: #fcfcfd;
+  --btn-ring: transparent;
+  --ring-on-paper: #ffffff; /* ring that separates overlapping avatars */
+  --toggle-track: #f5f5f5;
+  --toggle-thumb: #ffffff;
 
   --font-display: var(--font-geist), system-ui, sans-serif;
   --font-body: var(--font-inter-tight), system-ui, sans-serif;
@@ -15,6 +41,30 @@
 
   --gutter: 64px;
   --max: 1512px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #edefee; /* foreground/default */
+  --muted: #bcbdbc; /* foreground/light */
+  --ink-2: #bcbdbc;
+  --ink-3: #989a99; /* foreground/lighter */
+  --nav-ink: #edefee;
+  --paper: #131413; /* background/default */
+  --card: #181a19; /* background/surface-100 */
+  --surface: #1e201f; /* background/surface-300 */
+  --surface-2: #1e201f;
+  --rule: rgba(240, 240, 240, 0.13); /* border/strong */
+  --border: rgba(242, 242, 242, 0.07); /* border/default */
+  --border-strong: rgba(240, 240, 240, 0.13);
+  --pill-border: rgba(242, 242, 242, 0.07);
+  --outline: rgba(238, 238, 238, 0.45);
+  --link-blue: #6fb1f5;
+  --btn-dark: linear-gradient(148.28deg, #1f5a3f 0%, #0d2219 100%);
+  --btn-ring: rgba(74, 205, 139, 0.3); /* brand/default at 30%, like Supabase's primary button */
+  --ring-on-paper: #131413;
+  --toggle-track: #1e201f;
+  --toggle-thumb: #2e302f;
 }
 
 @media (max-width: 900px) {
@@ -43,6 +93,15 @@ body {
   line-height: 22px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+/* Ease the switch between themes (only while toggling: ThemeToggle adds the class briefly). */
+html.theme-transition body,
+html.theme-transition body * {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    fill 0.35s ease !important;
 }
 
 img {
@@ -98,8 +157,10 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .btn--primary {
-  color: var(--card);
+  color: var(--btn-text);
   background: var(--btn-dark);
+  outline: 1px solid var(--btn-ring);
+  outline-offset: -1px;
   box-shadow:
     0 0.784px 0.627px -0.429px rgba(0, 0, 0, 0.15),
     0 1.92px 1.536px -0.857px rgba(0, 0, 0, 0.15),
@@ -111,7 +172,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 .btn--outline {
   color: var(--ink);
-  border: 1px solid #000;
+  border: 1px solid var(--outline);
   background: transparent;
 }
 .btn:hover {
@@ -126,7 +187,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 6px;
   padding: 8px 12px;
   border-radius: 9999px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--pill-border);
   font-family: var(--font-body);
   font-size: 16px;

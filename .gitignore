@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original screen recordings dropped in the project root (the web versions live in public/assets)
+/*.mp4

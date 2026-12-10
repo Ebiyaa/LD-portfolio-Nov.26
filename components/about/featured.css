@@ -1,3 +1,8 @@
+/* Last section before the footer: 40px bottom padding (Figma), not the shared 96px. */
+.about-featured {
+  padding-bottom: 40px;
+}
+
 .about-featured__list {
   display: flex;
   align-items: flex-start;

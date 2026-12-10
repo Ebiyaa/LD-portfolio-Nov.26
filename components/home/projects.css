@@ -1,15 +1,13 @@
-/* Home projects list (Figma 1001:12872): four 1384-wide rows, 96px apart. */
+/* Home projects list (Figma 271:38231): two 1384-wide rows, 64px apart. */
 .home-projects {
   display: flex;
   flex-direction: column;
-  gap: 96px;
+  gap: 64px;
 }
 
 .home-projects__row {
   display: block;
-  padding-top: 16px;
-  border-top: 1px solid rgba(24, 31, 31, 0.2);
-  color: #181f1f;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -40,7 +38,14 @@
 
 .home-projects__description {
   font-size: 16px;
-  line-height: normal;
+  line-height: 22px;
+}
+/* WeWire row: Figma wraps the title at 385px and the copy at 423px. */
+.home-projects__content--wewire .home-projects__title {
+  max-width: 385px;
+}
+.home-projects__content--wewire .home-projects__description {
+  max-width: 423px;
 }
 
 .home-projects__tags {
@@ -56,8 +61,9 @@
   line-height: normal;
 }
 
-/* Right column: the 856 × 694.34 visual (radius 8). */
+/* Right column: an 856-wide visual (radius 8): 856 × 694.34, or 856 × 481 for WeWire. */
 .home-projects__visual {
+  --stage-h: 694.34px;
   position: relative;
   flex: 1 0 0;
   min-width: 1px;
@@ -73,9 +79,13 @@
   inset: 0;
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.home-projects__row--link:hover .home-projects__media,
-.home-projects__row--link:focus-visible .home-projects__media {
+.home-projects__row:hover .home-projects__media,
+.home-projects__row:focus-visible .home-projects__media {
   transform: scale(1.025);
+}
+.home-projects__visual--wewire {
+  --stage-h: 481px;
+  aspect-ratio: 856 / 481;
 }
 
 /* Fixed Figma-size stage, scaled to the column: scale = column width / 856px. */
@@ -84,12 +94,12 @@
   left: 0;
   top: 0;
   width: 856px;
-  height: 694.34px;
+  height: var(--stage-h);
   transform-origin: 0 0;
   scale: tan(atan2(100cqw, 856px));
 }
 
-/* Grainy gradient backgrounds (rotated in Figma; the files are pre-rotated). */
+/* Full-stage background: the Delegated Self gradient (pre-rotated). */
 .home-projects__bg {
   position: absolute;
   inset: 0;
@@ -99,12 +109,13 @@
   object-fit: cover;
   pointer-events: none;
 }
-.home-projects__bg--wewire {
-  inset: auto;
-  left: 0;
-  top: 1px;
-  width: 1308px;
-  height: 736px;
+
+/* The WeWire visual is the platform screen recording (16:9, same as the 856 × 481 box). */
+.home-projects__video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  border-radius: 0;
 }
 
 /* The Delegated Self film still: 693 × 406.41, radius 10. */
@@ -127,7 +138,7 @@
   max-width: none;
 }
 
-.home-projects__row--link:focus-visible {
+.home-projects__row:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 6px;
   border-radius: 4px;
@@ -164,8 +175,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-projects__row--link:hover .home-projects__media,
-  .home-projects__row--link:focus-visible .home-projects__media {
+  .home-projects__row:hover .home-projects__media,
+  .home-projects__row:focus-visible .home-projects__media {
     transform: none;
   }
 }

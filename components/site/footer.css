@@ -57,7 +57,7 @@
 }
 .footer__social .chip:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .footer__icon {

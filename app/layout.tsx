@@ -4,6 +4,7 @@ import Script from "next/script";
 import Nav from "@/components/site/Nav";
 import TopBlur from "@/components/site/TopBlur";
 import Footer from "@/components/site/Footer";
+import ThemeToggle from "@/components/site/ThemeToggle";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Reveal from "@/components/motion/Reveal";
 import "./globals.css";
@@ -34,10 +35,16 @@ export const metadata: Metadata = {
 // (skipped with reduced motion; cleared after 2.5s in case scripts never run).
 const revealPending = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.dataset.revealPending='';setTimeout(function(){delete d.dataset.revealPending},2500)}}catch(e){}`;
 
+// Before first paint: the saved theme (components/site/ThemeToggle), else the system setting.
+const themeInit = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geist.variable} ${interTight.variable} ${inter.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInit}
+        </Script>
         <Script id="reveal-pending" strategy="beforeInteractive">
           {revealPending}
         </Script>
@@ -45,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Nav />
         <main>{children}</main>
         <Footer />
+        <ThemeToggle />
         <SmoothScroll />
         <Reveal />
       </body>

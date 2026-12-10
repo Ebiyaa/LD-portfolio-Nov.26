@@ -3,14 +3,29 @@
 /*
  * Case-study table of contents: highlights the section currently in view
  * (IntersectionObserver) and smooth-scrolls to a section on click.
+ * A clicked item stays highlighted while the smooth scroll runs (a short target section may never
+ * reach the reading line, so the next one would light up); the lock is released by the visitor's
+ * next wheel / touch / key input, or once scrolling has been idle for a second.
  */
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { scrollToElement } from "@/lib/smooth-scroll";
 
 export type TocItem = { id: string; label: string };
 
 export default function Toc({ items }: { items: TocItem[] }) {
   const [active, setActive] = useState(items[0]?.id);
+  const lock = useRef<string | null>(null);
+  const lockTimer = useRef<number | undefined>(undefined);
+
+  const release = useCallback(() => {
+    lock.current = null;
+    window.clearTimeout(lockTimer.current);
+  }, []);
+  // (Re)start the idle countdown that releases the click lock.
+  const armRelease = useCallback(() => {
+    window.clearTimeout(lockTimer.current);
+    lockTimer.current = window.setTimeout(release, 1000);
+  }, [release]);
 
   useEffect(() => {
     const sections = items
@@ -23,6 +38,10 @@ export default function Toc({ items }: { items: TocItem[] }) {
     // re-made as sections scroll in and out (even on big jumps); at the very bottom of the page
     // the last section wins even if it never reaches the line.
     const pick = () => {
+      if (lock.current) {
+        setActive(lock.current);
+        return;
+      }
       const line = window.innerHeight * 0.45;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let current = sections[0];
@@ -40,6 +59,10 @@ export default function Toc({ items }: { items: TocItem[] }) {
     let frame = 0;
     let wasAtBottom = false;
     const onScroll = () => {
+      if (lock.current) {
+        armRelease();
+        return;
+      }
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       if (atBottom === wasAtBottom) return;
       wasAtBottom = atBottom;
@@ -47,22 +70,29 @@ export default function Toc({ items }: { items: TocItem[] }) {
       frame = requestAnimationFrame(pick);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // The visitor taking over the scroll ends the click lock.
+    const userInput = ["wheel", "touchstart", "keydown"] as const;
+    userInput.forEach((type) => window.addEventListener(type, release, { passive: true }));
     pick();
 
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
+      userInput.forEach((type) => window.removeEventListener(type, release));
       cancelAnimationFrame(frame);
+      release();
     };
-  }, [items]);
+  }, [items, armRelease, release]);
 
   const onClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const target = document.getElementById(id);
     if (!target) return;
     e.preventDefault();
+    lock.current = id;
+    armRelease();
+    setActive(id);
     scrollToElement(target);
     history.replaceState(null, "", `#${id}`);
-    setActive(id);
   };
 
   return (

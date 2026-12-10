@@ -4,6 +4,7 @@ import PreviewLink from "@/components/PreviewLink";
 import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
 import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
 import CaseStudySection from "@/components/case-study/CaseStudySection";
+import Eras from "@/components/delegated-self/Eras";
 import Precedents from "@/components/delegated-self/Precedents";
 import WatchFilm from "@/components/delegated-self/WatchFilm";
 import { PhotoStrip, ProcessPhotos } from "@/components/delegated-self/Photos";
@@ -19,24 +20,26 @@ export const metadata: Metadata = {
 const A = "/assets/delegated-self";
 
 const TOC = [
-  { id: "background", label: "Background" },
+  { id: "background", label: "Summary" },
   { id: "removing-the-middleman", label: "Thirty years of removing the middleman" },
+  { id: "two-developments", label: "Two developments running parallel to DeFi" },
   { id: "live-precedents", label: "The two live precedents" },
   { id: "the-convergence", label: "What the convergence creates" },
+  { id: "what-i-wanted-to-uncover", label: "What I wanted to uncover" },
   { id: "research-through-design", label: "Exploring the convergence using research-through-design" },
   { id: "system-design", label: "System design" },
   { id: "the-fictional-film", label: "The fictional film" },
-  { id: "prototype-findings", label: "What the prototype revealed" },
+  { id: "prototype-findings", label: "What the prototype disproved about my assumptions" },
   { id: "limitations", label: "Limitations" },
-  { id: "design-recommendations", label: "Design recommendations" },
+  { id: "design-recommendations", label: "Design recommendations for building the way out" },
 ];
 
-/** The Delegated Self case study (Figma 1001:16843). */
+/** The Delegated Self case study (Figma 293:41915, "Final"). */
 export default function DelegatedSelfPage() {
   return (
     <>
       <CaseStudyLayout toc={TOC} tocWidth={227} className="ds-page">
-        <section id="background" className="ds-background" aria-label="Background">
+        <section id="background" className="ds-background" aria-label="Summary">
           <CaseStudyHeader
             title="The Delegated Self"
             intro={
@@ -57,6 +60,7 @@ export default function DelegatedSelfPage() {
             tags={[
               "Speculative Design",
               "AI & Automation",
+              "Permission & Trust",
               "Interaction Design",
               "Design Research",
               "Exhibition",
@@ -89,30 +93,23 @@ export default function DelegatedSelfPage() {
 
         <CaseStudySection id="removing-the-middleman" title="Thirty years of removing the middleman">
           <p className="ds-measure">
-            To understand why the x402 and World ID integration at the heart of this project exist, you have to follow a
-            long argument that financial software has been having with itself.
+            To understand why the x402 and World ID integration at the heart of this project exists, you have to follow a
+            long argument that financial software has been having with itself. From the era of computerized credit
+            scoring, to digital banking, and now decentralized finance, the systems through which we move money have
+            simultaneously offered faster settlement while removing the need for middlemen and mediating institutions.
           </p>
-          <ol className="cs-list ds-measure">
-            <li>
-              <strong>Money becomes software:</strong> Bitcoin showed that value could move between two people without a
-              bank in the middle. Then Ethereum went even further and made money programmable using contracts that hold and
-              release funds automatically, according to preset rules, with no deciding institution.
-            </li>
-            <li>
-              <strong>An entire financial system:</strong> Lending, exchange, savings and insurance are all being rebuilt as
-              code that people can use without applying to anyone or any institution. This is what &ldquo;DeFi&rdquo;,
-              decentralized finance, means.
-            </li>
-            <li>
-              <strong>Wallets get opinions:</strong> Rather than approving each action yourself, you set rules for spending
-              limits and standing permissions which are conditions under which software may act without asking. Which makes
-              things quite convenient but judgement moves from you to a policy you wrote just once.
-            </li>
-            <li>
-              <strong>The software becomes the customer:</strong> It is no longer a tool you use to pay, but a party that
-              pays on its own behalf, continually and fast enough, enabled by your rules and credentials.
-            </li>
-          </ol>
+          <Eras />
+        </CaseStudySection>
+
+        <CaseStudySection id="two-developments" title="Two developments running in parallel to DeFi">
+          <p className="ds-measure">
+            With the increasing adoption of DeFi, where money is continually moving onto rails with no account layer, I
+            noticed two things happening alongside each other. The first is automated software, where AI agents are being
+            given the ability to do things rather than suggest them. The second is the rise of verifiable personhood, where
+            identity moves on-chain as a lasting, permanent credential. Each of these has a real implementation already
+            shipping, which are documented below. The Delegated Self project sits at the convergence of the x402 protocol
+            and World ID integration.
+          </p>
         </CaseStudySection>
 
         <CaseStudySection id="live-precedents" title="The two live precedents">
@@ -122,40 +119,67 @@ export default function DelegatedSelfPage() {
         <CaseStudySection id="the-convergence" title="What the convergence creates">
           <div className="cs-paras">
             <p>
-              DeFi spent years taking the institution out of the middle. Proof of personhood puts the human right back in,
-              a verified single person with no bank behind them. Machine payments then hand that person&apos;s authority to
-              software that spends without accounts.
+              The Delegated Self is staged as a future product, extrapolated from the x402 and World ID integration, where
+              verifiable identity credentials are delegated to AI agents.
             </p>
-            <p>
-              Stack the three and you get a verified human identity, attached to software that can spend for them, inside
-              a system deliberately built without accounts or middlemen. An account is where you go when you change your
-              mind. It&apos;s the page with the cancel button, the record of what you agreed to, the address you would
-              email when something goes wrong. An institution is the same thing with a phone number. However, both were
-              removed on purpose, as features of DeFi; without necessarily addressing the reason people needed them.
-            </p>
+            <div>
+              <p>
+                In this convergence, an agent acting on your behalf inherits an identity and then exercises the authority
+                available to that identity. It does this on rails where transactions are final, and where there is no
+                traditional account holding the relationship together.
+              </p>
+              <p>
+                So the strongest possible proof that you are a unique person becomes the foundation through which you
+                delegate agency to software, through permissions.
+              </p>
+            </div>
           </div>
-          <blockquote className="ds-quote">
-            <p>You prove who you are once, the permission lasts, and there&apos;s nobody left to tell.</p>
-          </blockquote>
-          <p className="ds-after-quote">
-            We see a live precedent of this kind of arrangement in Australia&rsquo;s automated system called Robodebt, which
-            worked out welfare debts for hundreds of thousands of people and got a lot of them wrong. Although there was an
-            appeals process documented on paper, almost nobody could actually reach it. The appeals channel was there in a
-            shape that looked usable and it didn&rsquo;t work the way it was expected to.
-          </p>
         </CaseStudySection>
+
+        <blockquote className="ds-quote">
+          <p>The strongest proof that you are a unique human becomes the thing you hand over.</p>
+        </blockquote>
+
+        <CaseStudySection id="what-i-wanted-to-uncover" title="What I wanted to uncover">
+          <div className="ds-tight">
+            <p>
+              I wanted to know what this would mean for people living inside of this convergence. What an interface built
+              on it would lead you to believe about your own control, and where the gap would open between the control
+              you&apos;re shown and the control you have. I was particularly interested in how current systems are
+              designed around five questions;
+            </p>
+            <ul className="ds-bullets">
+              <li>Where does authority come from, and when is it really granted to an agent?</li>
+              <li>How long does the delegated authority last, and is it clearly indicated to the user?</li>
+              <li>
+                Do the permission settings actually constrain the system, or only describe how the permission in question
+                is supposed to work?
+              </li>
+              <li>When something goes wrong, who can reach the controls?</li>
+              <li>Can a user tell whether a control works?</li>
+            </ul>
+          </div>
+        </CaseStudySection>
+
+        <p className="ds-robodebt">
+          We see a live precedent of this kind of arrangement in Australia&rsquo;s automated system called Robodebt, which
+          worked out welfare debts for hundreds of thousands of people and got a lot of them wrong. Although there was an
+          appeals process documented on paper, almost nobody could actually reach it. The appeals channel was there in a
+          shape that looked usable and it didn&rsquo;t work the way it was expected to.
+        </p>
 
         <CaseStudySection id="research-through-design" title="Exploring the convergence using research-through-design">
           <div className="cs-paras">
             <p>
-              What I wanted to understand is what it feels like to be handed a choice that does not work the way it is
-              expected. Prior to building this, I tried asking friends and colleagues to imagine giving control to software
-              and all I got was their opinion about software. The problem was hypothetical and needed experiencing it to
-              understand the controversies involved and the exclusions they form.
+              Answering those questions meant speculating about what this future might look like, garnering insights
+              through the process of making the artifact, and then getting people&apos;s responses by placing them inside
+              the scenario. Research through design lets you treat the artifact you build as the instrument to exploring a
+              possibility rather than the prototype being the final output.
             </p>
             <p>
-              So I used researched this by reproducing the problem through a speculative future product. By making it, I
-              paid close attention to what reproducing it uncovers, and documented my decisions and the reasons behind them.
+              I chose this method to understand what it feels like to be handed a choice that turns out not to be one. So I
+              made the prototype as a probe, to explore the five questions above, and to show people where things might be
+              heading for future products built on this kind of convergence.
             </p>
           </div>
           <p>
@@ -217,7 +241,7 @@ export default function DelegatedSelfPage() {
           </p>
         </CaseStudySection>
 
-        <figure className="ds-film">
+        <figure className="ds-card ds-film">
           <img
             src={`${A}/film-still.jpg`}
             alt="Film still: a dim data-centre corridor captioned “Decentralized Compliance Registry, Protocol Data Center, 03:44:47”"
@@ -228,11 +252,12 @@ export default function DelegatedSelfPage() {
         </figure>
         <WatchFilm placement="below" />
 
-        <CaseStudySection id="prototype-findings" title="What the prototype revealed">
+        <CaseStudySection id="prototype-findings" title="What the prototype disproved about my assumption">
           <ol className="cs-list">
             <li>A visible button does not count as having a say</li>
             <li>Detailed settings do not necessarily give people control</li>
-            <li>The making of the prototype revealed findings prior to user testing</li>
+            <li>The making of the prototype generates insights prior to user testing</li>
+            <li>Identity checks are not just moments, but your body winning an argument of verified personhood</li>
           </ol>
         </CaseStudySection>
 

@@ -16,7 +16,7 @@
   justify-content: center;
   gap: 12px;
   padding: 20px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--border-strong);
   border-radius: 8px;
 }
 
@@ -24,6 +24,10 @@
   flex: none;
   width: 28px;
   height: 28px;
+}
+/* The icon SVGs are drawn in #181f1f at 35% opacity; invert them so they stay visible on dark. */
+:root[data-theme="dark"] .about-skills__icon {
+  filter: invert(1);
 }
 
 .about-skills__name {

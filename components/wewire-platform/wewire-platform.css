@@ -3,3 +3,13 @@
 .wp-page .cs-grid {
   margin: 0;
 }
+
+/* Figma 293:37753: meta items 40px apart on this page. */
+.wp-page .cs-meta {
+  gap: 24px 40px;
+}
+
+/* Figma 293:37741: the five tags sit on one line at full width. */
+.wp-page .cs-tags {
+  max-width: none;
+}

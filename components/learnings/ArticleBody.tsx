@@ -1,253 +1,188 @@
+import PreviewLink from "@/components/PreviewLink";
+import { LINKS } from "@/lib/links";
 import "./learnings.css";
 
-/** Article sections (Figma 1001:17119 – 1001:17136). */
+/**
+ * "x402 and World ID integration": no URL in Figma or lib/links.ts, so it points at the
+ * "The two live precedents" section of The Delegated Self page, which explains both.
+ */
+const X402_WORLD_ID = { href: "/delegated-self#live-precedents", image: "/assets/delegated-self/x402.png" };
+
+/**
+ * Article sections (Figma 293:42289, 293:42296, 293:42299, 293:42302).
+ * Each Figma text box is one block, 16px apart; empty lines inside a box become `.ln-text` gaps.
+ */
 export default function ArticleBody() {
   return (
     <>
       <section className="ln-section" aria-labelledby="ln-building-blocks">
         <h2 id="ln-building-blocks" className="ln-h2">
-          The building blocks behind the study
+          The building blocks behind the Delegated Self
         </h2>
-        <div className="ln-prose">
-          <div className="ln-group">
-            <p className="ln-semibold">Identity is becoming provable.</p>
-            <p>
-              There are now systems where you verify yourself once — often with your body, a scan of your face or your
-              eye — and walk away with a credential that says you are a real, specific, singular human being. Not a
-              bot. Not a duplicate. You do this once. The proof then lasts.
-            </p>
-          </div>
-          <div className="ln-group">
-            <p className="ln-semibold">Software is moving from advising to acting.</p>
-            <p>
-              AI assistants are being given the ability to <em>do</em> things rather than suggest them: book, buy,
-              submit, cancel, decline. For an assistant to be useful it has to be able to reach things. Reach means
-              permission.
-            </p>
-          </div>
-          <p className="ln-semibold">Money is moving onto rails with no account layer.</p>
-          <p>
-            In decentralised finance, software can hold and move value without an account existing anywhere. No
-            sign-up, no profile, no settings page. Settlement is fast and final by design — not as a flaw, but as the
-            product.
-          </p>
-          <p>Each of those is reasonable on its own, and each is being built by people with good reasons.</p>
-        </div>
-
-        <div className="ln-prose">
-          <h3 className="ln-h3">What the convergence of this creates</h3>
-          <p>
-            Your identity credential is the strongest proof of authority that exists. It&apos;s the thing that says{" "}
-            <em>this is genuinely, verifiably you</em>. An agent acting on your behalf inherits that authority —
-            that&apos;s the entire point of it. And it then exercises that authority on rails where transactions are
-            final, and where there is no account holding the relationship together.
-          </p>
-          <p>
-            An account sounds like a technicality. It isn&apos;t. An account is where the relationship lives. It&apos;s
-            the page with the cancel button, the record of what you agreed to, the address you&apos;d write to. Take it
-            away and you haven&apos;t just removed friction — you&apos;ve removed the place where you would go to change
-            your mind.
-          </p>
-          <p>
-            So the strongest possible proof that you are you becomes the foundation for permissions you may have no
-            practical way to withdraw.
-          </p>
-          <p>That&apos;s the knot the project was built to examine.</p>
-        </div>
-
-        <div className="ln-prose">
+        <p>
+          I would say that my experience in banking, cross-border payments and the stablecoin industry generally
+          influenced my interest in this topic. Exploring this study with an academic lens meant taking a critical look
+          at the evolution of banking systems and mediums through which people transact and access money. From the era
+          of computerized credit scoring to digital banking and now, decentralized finance (DeFi), the systems through
+          which we move money have simultaneously offered faster means of settlement while removing the need for
+          middlemen and mediating institutions.
+        </p>
+        <p>
+          With the increasing adoption of DeFi, where money is continually moving onto rails with no account layer, I
+          noticed two parallel developments; the introduction of automated software where AI agents are being given the
+          ability to do things rather than suggest them, and the rise of verifiable personhood where identity moves
+          on-chain with lasting, permanent credentials.
+        </p>
+        <p>
+          The Delegated Self is staged as a future product, extrapolated from the{" "}
+          <PreviewLink {...X402_WORLD_ID}>x402 and World ID integration</PreviewLink>, where verifiable identity
+          credentials are delegated to AI agents. In this convergence, an agent acting on your behalf inherits an
+          identity and then exercises the authority available to that identity on rails where transactions are final,
+          and where there is no traditional account holding the relationship together. So the strongest possible proof
+          that you are a unique person becomes the foundation through which you delegate agency to software through
+          permissions.
+        </p>
+        <div>
           <h3 className="ln-h3">What the study uncovers</h3>
           <p>
-            Not whether this is technically possible. It already is. What I wanted to understand was what{" "}
-            <em>permission</em> actually feels like from inside that arrangement — what an interface built on it would
-            lead a person to believe about their own control, and where the gap would open between the control
-            they&apos;re shown and the control they have.
+            I wanted to know what this would mean for people living inside of this convergence; what an interface built
+            on it would lead you to believe about your own control, and where the gap would open between the control
+            you&apos;re shown and the control you have. I was particularly interested in understanding how the current
+            systems are designed around the following:
           </p>
-          <p>Five questions, specifically:</p>
           <ul className="ln-list">
+            <li>Where does authority come from, and when is it really granted to an agent?</li>
+            <li>How long does the delegated authority last, and is it clearly indicated to the user?</li>
             <li>
-              <strong>Where does authority come from, and when is it really granted?</strong> Consent tends to be
-              collected at setup, when nothing is at stake, and spent later, when everything is.
+              Do the permission settings actually constrain the system, or only describe how the permission in question
+              is supposed to work?
             </li>
-            <li>
-              <strong>How long does it last, and does anyone tell you?</strong> Verification happens once. Permission
-              runs indefinitely. Almost nothing in these systems states an expiry.
-            </li>
-            <li>
-              <strong>Do the settings constrain the system, or only describe it?</strong> A preference that changes the
-              wording but not the behaviour manufactures a feeling of control without supplying any.
-            </li>
-            <li>
-              <strong>When something goes wrong, who can actually reach the controls?</strong> Not whether a remedy
-              exists. Whether it exists <em>for you</em>.
-            </li>
-            <li>
-              <strong>Can you tell, by looking, whether a control works?</strong> This turned out to be the one that
-              mattered most.
-            </li>
+            <li>When something goes wrong, who can reach the controls?</li>
+            <li>Can a user tell whether a control works?</li>
           </ul>
-          <p>
-            None of these can be answered by reading a specification, because none of them are about what the system
-            does. They&apos;re about what it causes you to believe. The distance between having control and feeling
-            you have it is experiential, and the only way to find it is to put a person in front of the thing and
-            watch where their expectation parts company with reality.
-          </p>
         </div>
-
-        <div className="ln-prose">
-          <h3 className="ln-h3">So I built it</h3>
+        <div>
+          <h3 className="ln-h3">The prototype as a probe</h3>
           <p>
-            An installation: you present an ID card, prove you&apos;re you with your body, answer five questions about
-            how much freedom to give the software acting for you, and are told what kind of person your answers make
-            you. Then you watch it decide something about your money, and get fifteen seconds to stop it.
-          </p>
-          <p>
-            There&apos;s a large button for that. It lights up when the countdown starts. It pulses. You can press it.
-            For one of the three ID cards, pressing it does nothing at all — no error, no explanation, no
-            acknowledgement that your intervention was discarded. That was my answer to the fifth question: no, you
-            cannot tell by looking.
-          </p>
-          <p>
-            And a short film, about a woman whose financial software concludes she has died. She hasn&apos;t. She
-            can&apos;t convince it otherwise, and nobody she can reach has the authority to correct the record. Nothing
-            in the film malfunctions. Every component does its job correctly, on a single wrong fact that nobody built
-            a way to dispute.
-          </p>
-          <p>
-            I made it as a warning about where things might be heading. I expected to spend a few years arguing with
-            people about whether any of it was realistic.
+            Answering these questions meant, speculating what this future might look like and garnering insights through
+            the process of making the artifact (research-through-design), and getting users’ responses by placing them
+            inside of this future scenario. So I made this prototype as a means of exploring these questions, and
+            informing users about where things might be heading for future products built on this type of convergence.
+            You can read all about it here -{" "}
+            <PreviewLink {...LINKS.delegatedSelf} className="text-link ln-link--italic">
+              The Delegated Self (Thesis Project)
+            </PreviewLink>
           </p>
         </div>
       </section>
 
-      <section className="ln-section" aria-labelledby="ln-four-months">
-        <h2 id="ln-four-months" className="ln-h2">
-          The world saw 20 minutes but there were 4 months in hindsight
+      <section className="ln-section" aria-labelledby="ln-what-happened">
+        <h2 id="ln-what-happened" className="ln-h2">
+          What actually happened - according to Binance’s post-mortem
         </h2>
-        <div className="ln-prose">
-          <p>This is the biggest thing the post-mortem changed.</p>
+        <div className="ln-text">
+          <div>
+            <p>
+              The popular news headline where everyone reported the hack happening in twenty minutes, was only the last
+              step. From Binance’s account, the attackers had been working on this since June this year. It began with
+              an engineer installing a common piece of developer software they found through a search result. The
+              version they downloaded had been tampered with, and this was four months before anything was taken.
+            </p>
+            <p>
+              There was another account of a fake interview in September. This is a well-known trick where engineers
+              are asked to run malicious &quot;<em>technical tests</em>&quot; that allows attackers to gain access to
+              their systems.
+            </p>
+          </div>
           <p>
-            The twenty minutes everyone reported was just the last step. According to Binance&apos;s account, the
-            attackers had been working on this since <strong>June</strong>.
-          </p>
-          <p>
-            It started with an engineer installing a common piece of developer software. The version they got had been
-            tampered with, and they found it through a search result. In September, there was a fake job interview — a
-            well-known trick where someone is approached about a role that doesn&apos;t exist, and the &quot;technical
-            test&quot; they&apos;re asked to run is the attack.
-          </p>
-          <p>
-            By 20 October the attackers had enough access to start taking over staff computers. On 29 October they used
-            stolen login details to reach one particular engineer&apos;s machine, and from there ran the script that
-            moved the money.
-          </p>
-          <p>
-            Four months. Several people. Several separate break-ins that Binance now describes as more than one point
-            of entry.
-          </p>
-          <p>
-            And nobody caught it, because <strong>every single step looked like something normal</strong>. A developer
-            installing a tool. Someone replying to a recruiter. An engineer logging in. None of those is suspicious. The
-            attack was assembled out of ordinary, permitted actions.
-          </p>
-          <p>
-            That&apos;s the part I find hardest to design around. My installation assumes you get a moment where
-            something is clearly wrong and you have to decide whether to act. Here there was no such moment for four
-            months — and then there was no time left.
+            By 20 October the attackers had enough access to start taking over staff computers, using an internal AI
+            tool that the company had given broad access to its own systems. On the day of the attack, they used stolen
+            login details to reach an engineer&apos;s machine, and from there ran the script that moved the money. In
+            hindsight, it took four months, using several pathways where nobody caught a sight of what was unfolding
+            because every single step looked like something normal, assembled out of ordinary, permitted actions.
           </p>
         </div>
       </section>
 
-      <section className="ln-section" aria-labelledby="ln-no-password">
-        <h2 id="ln-no-password" className="ln-h2">
-          No one stole a password
+      <section className="ln-section" aria-labelledby="ln-mechanism">
+        <h2 id="ln-mechanism" className="ln-h2">
+          A closer look at the mechanism
         </h2>
-        <div className="ln-prose">
+        <div className="ln-text">
           <p>
-            Most people picture a hack like a burglary. Someone gets the key, and with the key they can take whatever
-            they want.
-          </p>
-          <p>That is not what happened here.</p>
-          <p>
-            Binance says it found <strong>no sign that any of its keys were stolen</strong>. One analysis of the
-            incident puts it more bluntly: the system that approves transactions approved these ones. No key was
-            needed, because the attacker never had to pretend to be a key. They had something better.
-          </p>
-          <p>
-            They had <em>permission</em>.
+            Most people picture a hack like a burglary where someone gets a key, and with that key they take whatever
+            they want. What happened is quite different from that. Binance says it found no sign that any of its keys
+            were stolen. In this case, the attacker didn’t need a key, because they had figured out how to grant
+            themselves permission. They used a feature of the Ethereum network that lets an account hand over control to
+            a program allowing the program to act as that account. It&apos;s a bit like adding someone to your bank
+            account, you haven&apos;t given them your card or your PIN, but because of their mandate on your account,
+            they can now spend your money, because you&apos;ve told the bank they&apos;re allowed to. Everything after
+            that worked exactly as the system was designed to. The attackers presented a valid permission to the system
+            and it did what it was told, propagating across eleven networks, in about twenty minutes.
           </p>
           <p>
-            They used a feature of the Ethereum network that lets an account hand over control to a program. The
-            program can then act as that account. It&apos;s a bit like adding someone to your bank account — you
-            haven&apos;t given them your card or your PIN, but they can now spend your money, because you&apos;ve told
-            the bank they&apos;re allowed to.
-          </p>
-          <p>
-            The attacker gave themselves that kind of permission over one of Binance&apos;s wallets. Everything after
-            that worked exactly as designed. The system saw a valid permission and did what it was told.
-          </p>
-          <p>
-            This is the whole point of my project. There&apos;s a difference between a system being broken and a
-            system working perfectly for someone who shouldn&apos;t have been let in. I built a booth to show people
-            that difference in ninety seconds. Binance showed it to the entire industry in twenty.
+            Binance suspended all deposits and withdrawals; which is probably the largest emergency stop the company
+            has, but the transfers carried on. The permission had been recorded directly on the public network and it
+            never passed through Binance&apos;s own withdrawal system, so switching that system off was only pointing at
+            the wrong layer.
           </p>
         </div>
       </section>
 
-      <section className="ln-section" aria-labelledby="ln-attention">
-        <h2 id="ln-attention" className="ln-h2">
-          The part that got my attention
+      <section className="ln-section" aria-labelledby="ln-extends">
+        <h2 id="ln-extends" className="ln-h2">
+          How my project extends into the Binance hack
         </h2>
-        <div className="ln-prose">
+        <div className="ln-text">
           <p>
-            <strong>Binance turned off withdrawals. The money kept leaving.</strong>
+            After all this rattling, you’re probably wondering how this relates to the October 29 incident that drew a
+            lot of media attention. If you’re already familiar with the story, you might ask yourself how a single
+            person experiencing my prototype has anything to do with $6.3 billion taken from multiple cryptocurrency
+            chains. What struck me about the hack wasn’t that it resembled my project, but the mechanism through which
+            unauthorized actors gained access to the systems matched! Both scenarios come down to the same four
+            findings:
           </p>
-          <p>
-            The permission the attacker had been given was recorded directly on the public network. It didn&apos;t go
-            through Binance&apos;s withdrawal system, so switching that system off didn&apos;t touch it. The biggest
-            emergency stop the company has was pressed, by people who knew exactly what was happening, and the money
-            kept moving.
-          </p>
-          <p>
-            In my installation, one of the three ID cards leads to a situation where the big red button lights up,
-            starts pulsing, lets you press it, and does nothing. No error message. No explanation. The screen never
-            admits your press was ignored.
-          </p>
-          <p>
-            People who&apos;ve seen it find that the harshest part. I&apos;ve been defending it as deliberately over
-            the top — the sort of thing you&apos;re allowed to do to make a point.
-          </p>
-          <p>It wasn&apos;t over the top. It was just accurate.</p>
-          <p>
-            My project says a control that can&apos;t do anything shouldn&apos;t look like it can. Binance&apos;s
-            withdrawal switch is a real control that works most of the time. On this particular day it did nothing, and
-            there was no way for anyone to know that before pressing it.
-          </p>
-        </div>
-      </section>
-
-      <section className="ln-section" aria-labelledby="ln-own-tools">
-        <h2 id="ln-own-tools" className="ln-h2">
-          The company&apos;s own tools were part of the route in
-        </h2>
-        <div className="ln-prose">
-          <p>One line in the reporting stopped me cold.</p>
-          <p>
-            Around 20 October, the attackers reportedly used <strong>an internal AI tool</strong> to take control of
-            staff computers.
-          </p>
-          <p>
-            I want to be careful here, because the details are thin and Binance hasn&apos;t fully explained this part.
-            But the shape of it is hard to miss. A tool the company had given broad access to — access it needed in
-            order to be useful — became the way in. It wasn&apos;t tricked into misbehaving. It did what it was
-            permitted to do, for whoever was holding the permission.
-          </p>
-          <p>That is my project&apos;s argument, from the inside of the company rather than the outside.</p>
-          <p>
-            We&apos;re currently handing a great deal of authority to software assistants, on the reasonable grounds
-            that they can&apos;t help us unless they can reach things. Every one of those permissions is also a door.
-            And the permission doesn&apos;t know who&apos;s standing in it.
-          </p>
+          <div>
+            <h3 className="ln-h3">A valid permission was presented and the system honored it</h3>
+            <p>
+              In the Delegated Self installation, the visitor grants their assigned agent (The Custodian) permission
+              themselves. When the custodian takes their money it is acting strictly inside what it was given. The
+              Binance situation had a thief holding a valid permission; the installation had a known custodian, acting
+              maliciously with an assigned permission.
+            </p>
+          </div>
+          <div>
+            <h3 className="ln-h3">Small ordinary actions assembled into something huge without getting flagged</h3>
+            <p>
+              Akin to a verification system that usually precedes an act of delegation, users would find it very normal
+              to provide identification data, verify the ID, answer questions that categorize their risk appetite before
+              accepting recommendations from their custodian. All these activities appear voluntary and cooperative,
+              until they realize in hindsight, how they assembled their own loss of control to the custodian; just like
+              Binance’s was assembled out of 4 months of ordinary actions.
+            </p>
+          </div>
+          <div>
+            <h3 className="ln-h3">
+              The control that should’ve stopped the theft was used, but it didn’t work the way it was expected
+            </h3>
+            <p>
+              After Binance realized what was happening, The button lights up, pulses, accepts your press — and for one
+              of the three cards does nothing, and says nothing about having done nothing. There is no way to tell,
+              before pressing, whether yours is one that works. I had been defending that as deliberately over the top.
+              It wasn&apos;t. It was accurate.
+            </p>
+          </div>
+          <div>
+            <h3 className="ln-h3">Regaining control was harder than granting the permission</h3>
+            <p>
+              The scenario I made to portray this allowed users to gate their custodian’s access to their finances using
+              biometrics. The happy path to completing this was clear to each user. However, regaining control of their
+              setup was the part that wasn’t built in for users. In the installation, you could go through the motions
+              of taking back control, see a confirmation message, and still not have taken back the control that
+              mattered. Binance’s process of splitting keys across several machines meant good security. But it also
+              made it harder to cancel keys as there was no single switch that could end the attacker’s permission.
+            </p>
+          </div>
         </div>
       </section>
     </>

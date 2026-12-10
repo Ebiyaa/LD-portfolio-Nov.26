@@ -28,7 +28,6 @@ export const LINKS = {
   // Home "What I've been up to" + The Delegated Self page
   dawnExhibition: { href: "https://dawn.ul.ie/ixuxdesign/2026/Ebi-YaaKwaw/", image: "/assets/previews/dawn-exhibition.jpg" },
   delegatedSelf: { href: "/delegated-self", image: "/assets/home/project-delegated-self.jpg" },
-  // The Learnings page is switched off for now (app/_learnings); this link is unused until it's back.
   binanceHackPost: { href: "/learnings", image: "/assets/learnings/cover.jpg" },
 
   // The Delegated Self page

@@ -2,6 +2,39 @@
 
 .ds-page {
   padding-bottom: 64px; /* Figma: photo strip sits 64px under the content */
+  --ds-blue: #004ad4; /* Figma accent: era/quote bars and the 402 link */
+  color: var(--ink);
+}
+:root[data-theme="dark"] .ds-page {
+  --ds-blue: var(--link-blue);
+}
+
+/*
+ * Theme fixes for shared case-study styles that still hard-code light colours
+ * (components/case-study/case-study.css). Scoped to this page; harmless once the shared file uses tokens.
+ */
+.ds-page .cs-rule,
+.ds-page .cs-sidebar__rule {
+  background: var(--rule);
+}
+.ds-page .cs-tag {
+  border-color: var(--outline);
+}
+.ds-page .cs-meta__value {
+  color: var(--ink);
+}
+.ds-page .cs-caption {
+  color: var(--ink-3);
+}
+.ds-page .cs-toc__link {
+  border-left-color: var(--border-strong);
+}
+.ds-page .cs-toc__link:hover,
+.ds-page .cs-toc__link[aria-current="location"] {
+  color: var(--ink);
+}
+.ds-page .cs-toc__link[aria-current="location"] {
+  border-left-color: #fd4d01;
 }
 
 /* "Background": header + hero photo, 40px apart like the rest of the column */
@@ -17,7 +50,7 @@
   aspect-ratio: 1019 / 600;
   border-radius: 8px;
   overflow: hidden;
-  background: var(--card);
+  background: var(--surface-2);
 }
 .ds-hero img {
   width: 100%;
@@ -25,11 +58,39 @@
   object-fit: cover;
 }
 
-/* ---------- Cards (white, 8px radius) ---------- */
+/* ---------- Cards (8px radius) ---------- */
 .ds-card {
-  background: #fff;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 8px;
   overflow: hidden;
+}
+
+/* "Thirty years of removing the middleman": era cards with a 5px blue edge, two per row */
+.ds-eras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ds-era {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ds-blue);
+  border-radius: 0 8px 8px 0;
+}
+.ds-era__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--ink);
 }
 
 /* The two live precedents */
@@ -52,13 +113,19 @@
   font-weight: 600;
   font-size: 32px;
   line-height: 22px;
-  color: #181f1f;
+  color: var(--ink);
 }
 
 .ds-precedent__media {
   position: relative;
   flex: 1 0 206px;
   min-height: 206px;
+}
+/* The x402 art is dark linework on transparency: keep a light panel behind it in dark mode. */
+:root[data-theme="dark"] .ds-precedent__media--panel {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #edefee;
 }
 .ds-precedent__media--rounded {
   border-radius: 8px;
@@ -78,29 +145,50 @@
   gap: 22px;
   font-size: 16px;
   line-height: 22px;
-  color: #181f1f;
+  color: var(--ink);
 }
 .ds-precedent__text strong {
   font-weight: 700;
 }
+.ds-precedent__link {
+  font-weight: 600;
+  color: var(--ds-blue);
+  text-decoration: none;
+}
+.ds-precedent__link:hover {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
 
-/* Blue-bar pull quote */
+/* Blue-edged pull quote card (Figma 293:42034) */
 .ds-quote {
-  margin: 24px 0 0; /* 16px section gap + 24 = 40px from the copy above */
-  padding: 16px 20px;
-  border-left: 5px solid #004ad4;
+  margin: 0;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ds-blue);
+  border-radius: 0 4px 4px 0;
 }
 .ds-quote p {
-  max-width: 769px;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 24px;
   line-height: normal;
-  color: #000;
+  color: var(--ink);
 }
 
-.ds-after-quote {
-  margin-top: 24px;
+/* Robodebt paragraph: its own block in the column, 40px from its neighbours */
+.ds-robodebt {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* Bulleted questions right under their intro paragraph */
+.ds-bullets {
+  margin: 0;
+  padding-left: 24px;
+  list-style: disc;
+  line-height: 22px;
 }
 
 /* ---------- Photo tiles ---------- */
@@ -109,7 +197,7 @@
   margin: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: var(--card);
+  background: var(--surface-2);
 }
 .ds-tile img {
   position: absolute;
@@ -156,7 +244,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: 22px;
-  color: #181f1f;
+  color: var(--ink);
 }
 .ds-diagram img {
   width: 100%;
@@ -187,7 +275,7 @@
   font-size: 16px;
   line-height: 22px;
   font-weight: 600;
-  color: #181f1f;
+  color: var(--ink);
   text-decoration: none;
 }
 /* 16px from the image instead of the column's 40px gap (set in the browser check). */
@@ -252,7 +340,8 @@
 
 @media (max-width: 720px) {
   .ds-precedents,
-  .ds-diagrams {
+  .ds-diagrams,
+  .ds-eras {
     grid-template-columns: 1fr;
   }
   .ds-precedent {
@@ -275,6 +364,9 @@
   .ds-photos__half:last-child {
     grid-column: 1 / -1;
     aspect-ratio: 500 / 300;
+  }
+  .ds-era__title {
+    font-size: 20px;
   }
   .ds-quote p {
     font-size: 20px;

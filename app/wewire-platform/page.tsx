@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
 import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
 import CaseStudySection from "@/components/case-study/CaseStudySection";
-import HeroOverview from "@/components/wewire-platform/mockups/HeroOverview";
+import CaseStudyVideo from "@/components/case-study/CaseStudyVideo";
+import DestinationsBanner from "@/components/wewire-platform/DestinationsBanner";
 import InvestDeals from "@/components/wewire-platform/mockups/InvestDeals";
 import DealCard from "@/components/wewire-platform/mockups/DealCard";
 import InvoiceDrawer from "@/components/wewire-platform/mockups/InvoiceDrawer";
@@ -21,11 +22,15 @@ const TOC = [
   { id: "overview", label: "Overview" },
   { id: "the-problem", label: "The problem" },
   { id: "role-and-contributions", label: "Role & contributions" },
-  { id: "design-approach", label: "Design approach" },
+  { id: "design-solution", label: "Design solution" },
   { id: "outcomes-and-impact", label: "Outcomes & impact" },
+  { id: "admin-dashboard", label: "Admin dashboard" },
+  { id: "wewire-website", label: "WeWire website" },
 ];
 
-/** WeWire Customer Platform case study (Figma 1001:14472). */
+const V = "/assets/wewire-platform";
+
+/** WeWire Customer Platform case study (Figma 293:37712, "Final" section). */
 export default function WeWirePlatformPage() {
   return (
     <CaseStudyLayout toc={TOC} tocWidth={170} className="wp-page">
@@ -37,16 +42,24 @@ export default function WeWirePlatformPage() {
             trading across 80+ countries, by making FX and stablecoins feel familiar.
           </p>
         }
-        tags={["Fintech", "B2B Web Platform", "Stablecoin", "Cross-border Payments"]}
+        tags={["Fintech", "B2B Web Platform", "Internal Trading Platform", "Stablecoin", "Cross-border Payments"]}
         meta={[
           { label: "Project type", value: "Fintech - web platform" },
           { label: "Year", value: "2023–2025" },
           { label: "My role", value: "Sole UX Designer" },
+          { label: "Team", value: "5 Engineers, 1 Product Manager, 1 UX Designer" },
           { label: "Client", value: "Wewire Technologies" },
         ]}
       />
 
-      <HeroOverview />
+      {/* Screen recording of the platform (also the Home WeWire card). Figma hero: 1019 × 573, 16:9. */}
+      <CaseStudyVideo
+        src="/assets/shared/platform.mp4"
+        poster="/assets/shared/platform.jpg"
+        label="Walkthrough of the WeWire customer platform"
+        width={1600}
+        height={900}
+      />
 
       <CaseStudySection id="overview" title="Overview">
         <p>
@@ -59,30 +72,27 @@ export default function WeWirePlatformPage() {
 
       <CaseStudySection id="the-problem" title="The problem">
         <p>
-          Cross-border transactions can introduce high user anxiety due to the nature of its complex multi-currency
-          flows, high financial risk and trust concerns as well as regulatory and compliance requirements. The problem
-          deepens further when users with varying levels of financial and digital literacy experience making payments
-          across multiple currencies.
-        </p>
-        <p>
-          As Wewire scaled rapidly, the platform needed to support high-volume transactions without friction by migrating
-          customers from a simple OTC desk to a fully digitalized payment platform. The new customer dashboard did not only
-          seek to make foreign exchange accessible but also maintain an equal or higher level of trust, clarity and speed
-          that existing customers experienced with Wewire&apos;s OTC desk transactions.
+          As WeWire scaled rapidly in 2022, the startup needed to support high-volume transactions without friction by
+          migrating customers from a simple OTC desk to a fully digitalized payment platform. The new customer dashboard
+          did not only seek to make foreign exchange accessible but also maintain an equal level of trust, clarity and
+          speed that existing customers experienced with Wewire&apos;s OTC desk transactions, while operating within a
+          highly regulated financial environment.
         </p>
       </CaseStudySection>
 
       <CaseStudySection id="role-and-contributions" title="My role & contributions">
         <p>
-          I led the end-to-end UX design of wallet dashboards, onboarding and payment flows, transaction states and
-          banking integrations that required regulatory compliance. This included shaping how balances were displayed,
-          how deposits and withdrawals were executed, and how transaction history communicated status and transparency.
+          I led the end-to-end design of customer dashboards, onboarding and payment flows, transaction states and banking
+          integrations that required regulatory compliance. This shapes how balances were displayed for currencies in
+          each market, how deposits and withdrawals were executed, and how transaction history communicated status and
+          transparency.
         </p>
         <p>
-          A large part of my work involved translating complex financial logic - including foreign exchange mechanics and
-          stable coin infrastructure - into patterns users already understood from traditional fintech products. I worked
-          closely with product managers, engineers, and compliance stakeholders to ensure that every interface balanced
-          clarity with regulatory requirements.
+          A large part of my work involved translating complex financial logic, foreign exchange mechanics and stable coin
+          infrastructure into patterns users already understood from traditional banking products. I worked closely with
+          trade-desk operators to map-out the existing transaction workflows that WeWire runs with their customers. Then,
+          I partnered with the product manager, engineers, and compliance stakeholders to ensure that every interface
+          balanced clarity with regulatory requirements for each market it operated in.
         </p>
       </CaseStudySection>
 
@@ -92,7 +102,7 @@ export default function WeWirePlatformPage() {
         <InvoiceDrawer />
       </div>
 
-      <CaseStudySection id="design-approach" title="Design approach">
+      <CaseStudySection id="design-solution" title="Design solution">
         <p>
           The first version of the product featured virtual wallets in local and foreign currencies with conversion
           functionalities. Users could make payouts through bank and mobile financial service integrations as well as
@@ -101,18 +111,21 @@ export default function WeWirePlatformPage() {
         <p>
           During these stages, I focused on grounding the product in trust with clarity, feedback, clear information
           hierarchy, confirmation states, error prevention, and micro-interactions that reassured users during deposits,
-          withdrawals, and transfers.
+          withdrawals, and transfers. While transitioning customers to the new platform, we repurposed the existing OTC
+          Desk into the Admin Panel that ran back-office operations for customers.
         </p>
         <p>
-          Subsequent updates included features like virtual cards, invoicing for businesses, crypto checkouts and virtual
-          bank accounts by third-party providers. With these concepts introduced, I abstracted unfamiliar stable coin,
-          transaction and FX concepts into familiar wallet patterns. Rather than exposing users to technical jargon, I
-          designed around mental models they already trusted - balances at the top, clear primary actions, and visible
-          transaction histories with status indicators.
+          Subsequent updates included features like virtual cards, invoicing for businesses, crypto checkout flows for
+          merchants and virtual bank accounts by third-party banking providers. With these concepts introduced, I had to
+          integrate unfamiliar stable coin, transaction and FX concepts into familiar account and banking patterns. I
+          focused on designing around mental models users already trusted, helping them balance stablecoin transactions
+          with banking integrations on one platform.
         </p>
         <p>
-          As the product expanded, I prioritized scalability and consistency by building the Orange Component Library,
-          consisting of reusable components that could extend across new features and additional markets.
+          As the product expanded, I prioritized scalability by building the Orange Component Library and Design System,
+          consisting of reusable components that could extend across new features and additional markets. This system
+          lives on Claude, maintained in Figma, deployed across the organization and is used across one customer facing
+          platform and three internal dashboards.
         </p>
       </CaseStudySection>
 
@@ -124,8 +137,9 @@ export default function WeWirePlatformPage() {
 
       <CaseStudySection id="outcomes-and-impact" title="Outcomes & impact">
         <p>
-          Today, Wewire trades across 80+ countries, offering customers access to 11 currency wallets, including USDC and
-          USDT while integrating virtual bank accounts with 3rd party providers in GBP, EURO and USD.
+          Today, Wewire trades across 80+ countries, regulated in Canada, Mauritius, Ghana, Cameroon and the UAE. It
+          offers customers access to 11 currency wallets, including USDC and USDT while integrating virtual bank accounts
+          with 3rd party providers in GBP, EURO and USD.
         </p>
         <p>
           During peak trading periods, including a major Black Friday milestone, the platform achieved a 10x increase in
@@ -134,11 +148,30 @@ export default function WeWirePlatformPage() {
           enabling this scale without introducing usability breakdowns.
         </p>
         <p>
-          While obtaining licensing and expanding in other markets, the experiences I designed supported the successful
-          rollout of Wewire&apos;s stable coin-powered cross-border payment rails, allowing businesses to move funds across
-          borders with speed and confidence, while maintaining regulatory compliance and seamless tailored onboarding for
-          each market.
+          The experiences I designed supported the successful rollout of Wewire&apos;s stable coin-powered cross-border
+          payment rails across its licensed entities, allowing businesses to move funds with speed, while maintaining
+          regulatory compliance and seamless tailored onboarding for each market.
         </p>
+      </CaseStudySection>
+
+      <CaseStudySection id="admin-dashboard" title="Admin dashboard">
+        <CaseStudyVideo
+          src={`${V}/customer-admin.mp4`}
+          poster={`${V}/customer-admin.jpg`}
+          label="Walkthrough of the WeWire admin dashboard"
+        />
+      </CaseStudySection>
+
+      <DestinationsBanner />
+
+      <CaseStudySection id="wewire-website" title="WeWire website">
+        <CaseStudyVideo
+          src={`${V}/website-demo.mp4`}
+          poster={`${V}/website-demo.jpg`}
+          label="Scroll-through of the WeWire marketing website"
+          width={1600}
+          height={1066}
+        />
       </CaseStudySection>
     </CaseStudyLayout>
   );

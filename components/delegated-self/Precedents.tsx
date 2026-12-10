@@ -4,13 +4,13 @@ import { LINKS } from "@/lib/links";
 
 const A = "/assets/delegated-self";
 
-/** "The two live precedents": x402 Protocol and World ID cards (Figma 1001:16927). */
+/** "The two live precedents": x402 Protocol and World ID cards (Figma 293:42020). */
 export default function Precedents() {
   return (
     <div className="ds-precedents">
       <article className="ds-card ds-precedent">
         <h3 className="ds-precedent__title">x402 Protocol</h3>
-        <div className="ds-precedent__media">
+        <div className="ds-precedent__media ds-precedent__media--panel">
           <img src={`${A}/x402.png`} alt="Illustration of the x402 machine-payment protocol" width={676} height={433} />
         </div>
         <div className="ds-precedent__text">
@@ -18,7 +18,7 @@ export default function Precedents() {
             This started as an open standard for machine payments, built by Coinbase on a corner of the web that sat
             unused since the 1990s:
             <br />
-            <PreviewLink {...LINKS.paymentRequired402} className="text-link cs-link-blue ds-precedent__link">
+            <PreviewLink {...LINKS.paymentRequired402} className="ds-precedent__link">
               error code 402, &ldquo;Payment Required&rdquo;
             </PreviewLink>
           </p>

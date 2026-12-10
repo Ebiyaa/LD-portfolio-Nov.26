@@ -8,7 +8,7 @@
   max-width: var(--max);
   margin: 0 auto;
   padding: 0 100px 96px;
-  color: #181f1f;
+  color: var(--ink);
 }
 
 .about-section__intro {

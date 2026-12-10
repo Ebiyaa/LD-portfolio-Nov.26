@@ -1,0 +1,70 @@
+/* Figma "theme pill": 92×48 track, two 40×40 options 4px in, the chosen one on a raised thumb. */
+.theme-toggle {
+  position: fixed;
+  right: 50px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 32px;
+  background: var(--toggle-track);
+  box-shadow:
+    0 0 0 1px var(--pill-border),
+    0 0.796px 1.433px -0.125px rgba(0, 0, 0, 0.01),
+    0 2.415px 4.346px -0.25px rgba(0, 0, 0, 0.02),
+    0 6.383px 11.489px -0.375px rgba(0, 0, 0, 0.04),
+    0 20px 36px -0.5px rgba(0, 0, 0, 0.09);
+}
+
+.theme-toggle__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--toggle-thumb);
+  box-shadow: 0 0 0 1px var(--pill-border), 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: translate 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+/* Hidden until mounted, so it never shows on the wrong side. */
+.theme-toggle:not([data-theme-state]) .theme-toggle__thumb {
+  opacity: 0;
+}
+.theme-toggle[data-theme-state="dark"] .theme-toggle__thumb {
+  translate: 44px 0;
+}
+
+.theme-toggle__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-3);
+  font-size: 16px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.theme-toggle__option[aria-checked="true"] {
+  color: var(--ink);
+}
+.theme-toggle__option:hover {
+  color: var(--ink);
+}
+.theme-toggle__option:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+@media (max-width: 900px) {
+  .theme-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+}

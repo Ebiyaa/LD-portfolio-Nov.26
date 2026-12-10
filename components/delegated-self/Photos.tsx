@@ -75,7 +75,7 @@ const STRIP: Photo[] = [
 export function PhotoStrip() {
   return (
     <div className="ds-strip">
-      <InfiniteSlider className="ds-strip__slider" aria-label="Project photos" speed={30} speedOnHover={10}>
+      <InfiniteSlider className="ds-strip__slider" aria-label="Project photos" speed={60} speedOnHover={20}>
         {STRIP.map((photo) => (
           <Tile key={photo.src} photo={photo} className="ds-strip__tile" />
         ))}

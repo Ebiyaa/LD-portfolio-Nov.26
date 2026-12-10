@@ -19,6 +19,7 @@
   border-radius: 32px;
   background: var(--card);
   box-shadow:
+    0 0 0 1px var(--pill-border),
     0 0.796px 1.433px -0.125px rgba(0, 0, 0, 0.01),
     0 2.415px 4.346px -0.25px rgba(0, 0, 0, 0.02),
     0 6.383px 11.489px -0.375px rgba(0, 0, 0, 0.04),
@@ -56,7 +57,7 @@
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 22px;
-  color: #181f1f;
+  color: var(--nav-ink);
   text-decoration: none;
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -76,31 +77,62 @@
   height: 40px;
   padding: 0 22.326px;
   border-radius: 93px;
-  background: linear-gradient(135.7deg, #1a3f2e 0%, #000 100%);
+  background: var(--btn-dark);
+  outline: 1px solid var(--btn-ring);
+  outline-offset: -1px;
   font-family: var(--font-button);
   font-weight: 700;
   font-size: 14.884px;
   line-height: 20.837px;
   letter-spacing: -0.0465px;
-  color: var(--card);
+  color: var(--btn-text);
   text-decoration: none;
   white-space: nowrap;
 }
 
-@media (max-width: 480px) {
+.nav__label-short {
+  display: none;
+}
+
+/* Phones: four links + Connect don't fit, so shorten "About Ebi" and tighten spacing;
+   below 480px the Connect pill goes (the hero and footer both link to #connect). */
+@media (max-width: 640px) {
   .nav__pill {
     gap: 4px;
   }
   .nav__item {
-    padding: 0 8px;
+    padding: 0 7px;
     font-size: 15px;
   }
   .nav__cta {
     padding: 0 16px;
   }
+  /* Kept for screen readers (the short label is aria-hidden). */
+  .nav__label-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .nav__label-short {
+    display: inline;
+  }
 }
-@media (max-width: 370px) {
+@media (max-width: 480px) {
+  .nav__cta {
+    display: none;
+  }
+  .nav__pill {
+    padding-right: 8px;
+  }
+}
+@media (max-width: 340px) {
   .nav__avatar {
     display: none;
+  }
+  .nav__pill {
+    padding-left: 8px;
   }
 }
