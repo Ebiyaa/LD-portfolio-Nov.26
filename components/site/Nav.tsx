@@ -14,14 +14,17 @@ const ITEMS: { label: string; href: string }[] = [
 
 /**
  * Floating pill nav (Figma "After-Scroll"), fixed at the top of every page.
- * Phones (≤ 640px): the pill spans the width with the avatar, Connect and a menu button; the button
- * opens the links as a list that drops down inside the pill. It closes on a link, Escape or a tap outside.
+ * Phones (≤ 640px): the pill spans the width with the avatar and full name on the left and the green
+ * button on the right as the menu button; it opens the links, Connect included, as a list that drops
+ * down inside the pill. It closes on a link, Escape or a tap outside.
  */
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const close = () => setOpen(false);
+  // Always goes to the Connect section on Home: an in-page glide there, a page change elsewhere.
+  const connectHref = pathname === "/" ? "#connect" : "/#connect";
 
   useEffect(() => {
     if (!open) return;
@@ -43,8 +46,13 @@ export default function Nav() {
     <header ref={headerRef} className={open ? "nav nav--open" : "nav"}>
       <nav className="nav__pill" aria-label="Main">
         <Link href="/" className="nav__avatar" aria-label="Ebi-Yaa Kwaw, home" onClick={close}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/shared/avatar.png" alt="" width={40} height={40} />
+          <span className="nav__avatar-img">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/assets/shared/avatar.png" alt="" width={40} height={40} />
+          </span>
+          <span className="nav__name" aria-hidden="true">
+            Ebi-Yaa Kwaw
+          </span>
         </Link>
         <div className="nav__menu" id="nav-menu">
           <ul className="nav__items">
@@ -60,15 +68,26 @@ export default function Nav() {
                 </Link>
               </li>
             ))}
+            {/* Phones only: Connect moves into the menu (the green button becomes the menu button). */}
+            <li className="nav__menu-connect">
+              {pathname === "/" ? (
+                <a href={connectHref} className="nav__item" onClick={close}>
+                  Connect
+                </a>
+              ) : (
+                <Link href={connectHref} className="nav__item" onClick={close}>
+                  Connect
+                </Link>
+              )}
+            </li>
           </ul>
         </div>
-        {/* Always goes to the Connect section on Home: an in-page glide there, a page change elsewhere. */}
         {pathname === "/" ? (
-          <a href="#connect" className="nav__cta" onClick={close}>
+          <a href={connectHref} className="nav__cta" onClick={close}>
             Connect
           </a>
         ) : (
-          <Link href="/#connect" className="nav__cta" onClick={close}>
+          <Link href={connectHref} className="nav__cta" onClick={close}>
             Connect
           </Link>
         )}

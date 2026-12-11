@@ -28,17 +28,34 @@
 
 .nav__avatar {
   flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav__avatar-img {
+  flex: none;
   width: 40px;
   height: 40px;
   border-radius: 20.645px;
   overflow: hidden;
 }
-.nav__avatar img {
+.nav__avatar-img img {
   width: 100%;
   height: 177.78%;
   max-width: none;
   margin-top: -19.79%;
   object-fit: cover;
+}
+/* Full name beside the avatar: phones only. */
+.nav__name {
+  display: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
 }
 
 .nav__items {
@@ -94,7 +111,8 @@
 .nav__menu {
   display: contents;
 }
-.nav__toggle {
+.nav__toggle,
+.nav__menu-connect {
   display: none;
 }
 
@@ -112,8 +130,15 @@
   .nav__avatar {
     margin-right: auto;
   }
+  .nav__name {
+    display: inline;
+  }
+  /* The green Connect pill gives way to the menu button, styled the same; Connect moves into the list. */
   .nav__cta {
-    padding: 0 18px;
+    display: none;
+  }
+  .nav__menu-connect {
+    display: list-item;
   }
 
   .nav__toggle {
@@ -123,13 +148,15 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    width: 40px;
+    width: 56px;
     height: 40px;
     padding: 0;
     border: 0;
-    border-radius: 9999px;
-    background: var(--surface-2);
-    color: var(--ink);
+    border-radius: 93px;
+    background: var(--btn-dark);
+    outline: 1px solid var(--btn-ring);
+    outline-offset: -1px;
+    color: var(--btn-text);
     cursor: pointer;
   }
   .nav__toggle-bar {
