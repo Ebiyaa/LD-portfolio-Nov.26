@@ -6,9 +6,9 @@ import "./nav.css";
 
 const ITEMS: { label: string; short?: string; href: string }[] = [
   { label: "Home", href: "/" },
-  { label: "About Ebi", short: "About", href: "/about" },
-  { label: "Learnings", href: "/learnings" },
   { label: "Playground", href: "/playground" },
+  { label: "Learnings", href: "/learnings" },
+  { label: "About Ebi", short: "About", href: "/about" },
 ];
 
 /** Floating pill nav (Figma "After-Scroll"), fixed at the top of every page. */
@@ -43,9 +43,16 @@ export default function Nav() {
             );
           })}
         </ul>
-        <a href="#connect" className="nav__cta">
-          Connect
-        </a>
+        {/* Always goes to the Connect section on Home: an in-page glide there, a page change elsewhere. */}
+        {pathname === "/" ? (
+          <a href="#connect" className="nav__cta">
+            Connect
+          </a>
+        ) : (
+          <Link href="/#connect" className="nav__cta">
+            Connect
+          </Link>
+        )}
       </nav>
     </header>
   );

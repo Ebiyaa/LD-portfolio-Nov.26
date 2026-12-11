@@ -1,17 +1,24 @@
-/* Playground (Figma 294:42386): 160px top, 40px bottom, 64px gutters, cards 16px apart. */
+/*
+ * Playground (Figma 294:42386): cards 8px apart on every screen.
+ * On every screen the page keeps a 120px top margin and fixed 40px margins left, right and bottom,
+ * and the grid stretches to fill the rest. Above 1024px it keeps the same rows (4 "sm", then
+ * 3 "lg"), each card scaled proportionally. The page has no Connect footer
+ * (components/site/FooterGate).
+ * Sizes inside are in container units against Figma's 1384px content width (1512 − 2 × 64),
+ * so 1cqw = 13.84px at the design size: padding 24/20 → 1.734/1.445cqw, etc.
+ */
 .playground {
-  padding-top: 160px;
-  padding-bottom: 40px;
+  width: 100%;
+  padding: 120px 40px 40px;
+  container-type: inline-size;
 }
 
-/*
- * 12-column grid: "sm" cards span 3 (≈333px at 1512 wide), "lg" cards span 4 (≈450px), so a row
- * holds 4 sm or 3 lg. Heights follow Figma (300 / 350) through aspect ratio so they scale down.
- */
+/* 12 columns: "sm" spans 3 (a quarter of the row), "lg" spans 4 (a third). Every card is 16:9, the
+   shape of the screen recordings, so videos fill their card without being cropped. */
 .playground__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
+  gap: 8px;
   width: 100%;
   margin: 0;
   padding: 0;
@@ -22,21 +29,21 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.734cqw;
   min-width: 0;
-  padding: 24px 20px;
+  padding: 1.734cqw 1.445cqw;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: max(4px, 0.578cqw);
   background: var(--surface);
   color: var(--ink);
 }
 .playground-card--sm {
   grid-column: span 3;
-  aspect-ratio: 333 / 300;
+  aspect-ratio: 16 / 9;
 }
 .playground-card--lg {
   grid-column: span 4;
-  aspect-ratio: 450 / 350;
+  aspect-ratio: 16 / 9;
 }
 
 /* Figma's card edge is white at 10%: invisible on light, a faint outline on dark. */
@@ -44,12 +51,13 @@
   box-shadow: inset 0 0 0 1px var(--border);
 }
 
+/* 16/22 at the design size, scaling with the cards; never below 9px so it stays legible on phones. */
 .playground-card__label {
   position: relative;
   z-index: 1;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 22px;
+  font-size: max(9px, 1.156cqw);
+  line-height: 1.375;
   color: var(--ink);
 }
 
@@ -58,7 +66,7 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: max(2px, 0.289cqw);
 }
 
 .playground-card__media {
@@ -69,30 +77,87 @@
   object-fit: cover;
 }
 
-@media (max-width: 900px) {
+/* Cards with an image or video: no visible label or padding; the media covers the whole card (cropped to fit). */
+.playground-card.playground-card--filled {
+  padding: 0;
+}
+.playground-card--filled .playground-card__body {
+  border-radius: 0;
+}
+
+/* The card's name, as a pill in the bottom-left corner that fades in on hover.
+   Touch screens have no hover, so there it always shows. Screen readers read it either way. */
+.playground-card__pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--surface);
+  border: 1px solid var(--pill-border);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.playground-card:hover .playground-card__pill {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .playground-card__pill {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playground-card__pill {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+}
+
+
+/* Tablets and phones: the scaled 4 + 3 rows get too small, so the cards switch to the design's
+   fixed spacing and 16/22 labels in a simpler grid: two per row on tablets (641–1024px), one per
+   row on phones (≤ 640px). */
+@media (max-width: 1024px) {
   .playground__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .playground-card--sm,
   .playground-card--lg {
-    grid-column: span 1;
-    aspect-ratio: 333 / 300;
-  }
-}
-
-/* Same top offset as the About hero on small screens. */
-@media (max-width: 720px) {
-  .playground {
-    padding-top: 128px;
-  }
-}
-
-@media (max-width: 480px) {
-  .playground__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-column: auto;
   }
   .playground-card {
-    padding: 20px 16px;
+    gap: 24px;
+    padding: 24px 20px;
+    border-radius: 8px;
+  }
+  .playground-card__label {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .playground-card__body {
+    border-radius: 4px;
+  }
+}
+
+@media (max-width: 640px) {
+  .playground__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

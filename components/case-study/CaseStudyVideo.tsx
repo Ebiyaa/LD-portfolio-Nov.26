@@ -12,7 +12,7 @@
  * playback off screen and ignore reduced motion.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyPlaybackRate } from "@/lib/video";
+import { applyPlaybackRate, keepLooping } from "@/lib/video";
 import "./case-study-video.css";
 
 type Props = {
@@ -72,6 +72,8 @@ export default function CaseStudyVideo({
     }
     const onError = () => setFailed(true);
     video.addEventListener("error", onError);
+    // Back to the first frame if the browser ever stops at the end despite `loop`.
+    const stopLooping = keepLooping(video, () => wantsPlay.current && inView.current);
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     wantsPlay.current = !motion.matches;
@@ -93,6 +95,7 @@ export default function CaseStudyVideo({
     return () => {
       observer.disconnect();
       video.removeEventListener("error", onError);
+      stopLooping();
       motion.removeEventListener("change", onMotionChange);
       video.pause();
     };

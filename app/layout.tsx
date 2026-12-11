@@ -4,6 +4,7 @@ import Script from "next/script";
 import Nav from "@/components/site/Nav";
 import TopBlur from "@/components/site/TopBlur";
 import Footer from "@/components/site/Footer";
+import FooterGate from "@/components/site/FooterGate";
 import ThemeToggle from "@/components/site/ThemeToggle";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Reveal from "@/components/motion/Reveal";
@@ -51,7 +52,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TopBlur />
         <Nav />
         <main>{children}</main>
-        <Footer />
+        <FooterGate>
+          <Footer />
+        </FooterGate>
         <ThemeToggle />
         <SmoothScroll />
         <Reveal />

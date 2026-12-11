@@ -4,7 +4,7 @@
 
 /* Before hydration (set by the inline script in app/layout.tsx), hold back the first screen's
    text so it doesn't flash in and then disappear. Reveal.tsx clears this straight away. */
-html[data-reveal-pending] :is(main, #connect) :is(h1, h2, h3, p, li, .hero-actions__buttons, .hero-actions__rating):not(:is(.home-mock, .cs-canvas, .slider, .preview-link__content) *) {
+html[data-reveal-pending] :is(main, #connect) :is(h1, h2, h3, p, li, .hero-actions__buttons, .hero-actions__rating):not(:is(.home-mock, .cs-canvas, .slider, .preview-link__content, [data-no-reveal]) *) {
   opacity: 0;
 }
 
