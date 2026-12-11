@@ -12,7 +12,7 @@
  * playback off screen and ignore reduced motion.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyPlaybackRate, keepLooping } from "@/lib/video";
+import { applyPlaybackRate, keepLooping, prepareInlineVideo } from "@/lib/video";
 import "./case-study-video.css";
 
 type Props = {
@@ -63,6 +63,7 @@ export default function CaseStudyVideo({
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
+    prepareInlineVideo(video); // iPhones need the muted attribute to autoplay
     applyPlaybackRate(video); // site-wide speed (lib/video.ts)
 
     // The error event may have fired before hydration, so check the state as well as listening.

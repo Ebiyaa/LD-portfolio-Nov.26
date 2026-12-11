@@ -90,49 +90,100 @@
   white-space: nowrap;
 }
 
-.nav__label-short {
+/* Desktop: the menu wrapper is invisible to layout, the links sit inline and there is no toggle. */
+.nav__menu {
+  display: contents;
+}
+.nav__toggle {
   display: none;
 }
 
-/* Phones: four links + Connect don't fit, so shorten "About Ebi" and tighten spacing;
-   below 480px the Connect pill goes (the hero and footer both link to #connect). */
+/* ---------- Phones: full-width bar with a menu button; the links drop down inside the pill ---------- */
 @media (max-width: 640px) {
+  .nav {
+    padding: 0 var(--gutter);
+  }
   .nav__pill {
-    gap: 4px;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 8px;
+    border-radius: 24px;
+  }
+  .nav__avatar {
+    margin-right: auto;
+  }
+  .nav__cta {
+    padding: 0 18px;
+  }
+
+  .nav__toggle {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .nav__toggle-bar {
+    display: block;
+    width: 16px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transition: transform 0.25s ease;
+  }
+  .nav--open .nav__toggle-bar:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+  .nav--open .nav__toggle-bar:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
+  /* The link list takes its own full-width row and slides open (0fr → 1fr). */
+  .nav__menu {
+    order: 3;
+    display: grid;
+    grid-template-rows: 0fr;
+    flex-basis: 100%;
+    transition: grid-template-rows 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .nav--open .nav__menu {
+    grid-template-rows: 1fr;
+  }
+  .nav__items {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 0.3s;
+  }
+  .nav--open .nav__items {
+    visibility: visible;
+    transition: visibility 0s;
   }
   .nav__item {
-    padding: 0 7px;
-    font-size: 15px;
+    padding: 14px 12px;
+    font-size: 20px;
+    line-height: 26px;
   }
-  .nav__cta {
-    padding: 0 16px;
-  }
-  /* Kept for screen readers (the short label is aria-hidden). */
-  .nav__label-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-  }
-  .nav__label-short {
-    display: inline;
+  .nav__items li + li .nav__item {
+    border-top: 1px solid var(--pill-border);
   }
 }
-@media (max-width: 480px) {
-  .nav__cta {
-    display: none;
-  }
-  .nav__pill {
-    padding-right: 8px;
-  }
-}
-@media (max-width: 340px) {
-  .nav__avatar {
-    display: none;
-  }
-  .nav__pill {
-    padding-left: 8px;
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .nav__menu,
+  .nav__toggle-bar {
+    transition: none;
   }
 }

@@ -11,6 +11,18 @@ export function applyPlaybackRate(video: HTMLVideoElement | null, rate = VIDEO_P
   video.playbackRate = rate;
 }
 
+/**
+ * Make a video muted and inline as attributes as well as properties. React only sets the `muted`
+ * property, so a video created after a page change (client-side navigation) has no `muted`
+ * attribute, and iPhones then refuse to autoplay it. Call before the first play().
+ */
+export function prepareInlineVideo(video: HTMLVideoElement) {
+  video.muted = true;
+  video.defaultMuted = true;
+  video.setAttribute("muted", "");
+  video.setAttribute("playsinline", "");
+}
+
 /** A video counts as "at the end" within this many seconds of its duration. */
 const END_EPSILON = 0.15;
 

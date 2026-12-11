@@ -1,7 +1,7 @@
 /*
  * Playground (Figma 294:42386): cards 8px apart on every screen.
- * On every screen the page keeps a 120px top margin and fixed 40px margins left, right and bottom,
- * and the grid stretches to fill the rest. Above 1024px it keeps the same rows (4 "sm", then
+ * The page keeps a 120px top margin and 40px margins left, right and bottom (on phones the sides
+ * use the site gutter, like every other page), and the grid stretches to fill the rest. Above 1024px it keeps the same rows (4 "sm", then
  * 3 "lg"), each card scaled proportionally. The page has no Connect footer
  * (components/site/FooterGate).
  * Sizes inside are in container units against Figma's 1384px content width (1512 − 2 × 64),
@@ -157,6 +157,10 @@
 }
 
 @media (max-width: 640px) {
+  .playground {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
   .playground__grid {
     grid-template-columns: minmax(0, 1fr);
   }
