@@ -37,7 +37,7 @@ export const LINKS = {
 
   // Footer (no hover previews)
   email: { href: "mailto:ebiyaakwaw@gmail.com" },
-  cv: { href: "https://drive.google.com/file/d/1xIpvbiPBYPilcHjxMcgmkEpFmcbACbQi/view?usp=sharing" },
+  cv: { href: "https://drive.google.com/file/d/1lFrFZAq62AeCqg5NIXiKy2Ll27Cod48s/view?usp=sharing" },
   linkedin: { href: "https://www.linkedin.com/in/ebi-yaa-kwaw/" },
   twitter: { href: "https://x.com/_ebiyaa" },
 
