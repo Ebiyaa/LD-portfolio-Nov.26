@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LINKS } from "@/lib/links";
+import ConnectLink from "./ConnectLink";
 import "./nav.css";
 
 const ITEMS: { label: string; href: string }[] = [
@@ -15,7 +15,7 @@ const ITEMS: { label: string; href: string }[] = [
 ];
 
 /**
- * Floating pill nav (Figma "After-Scroll"), fixed at the top of every page. Connect emails Ebi-Yaa.
+ * Floating pill nav (Figma "After-Scroll"), fixed at the top of every page. Connect: see ConnectLink.
  * Phones (≤ 640px): the pill spans the width with the avatar and full name on the left and the green
  * Connect button on the right. A round menu button sits outside the pill; it opens the links as a card
  * that drops down below the bar, and closes on a link, Escape or a tap outside.
@@ -70,9 +70,7 @@ export default function Nav() {
             ))}
           </ul>
         </div>
-        <a href={LINKS.email.href} className="nav__cta" onClick={close}>
-          Connect
-        </a>
+        <ConnectLink className="nav__cta" onClick={close} />
       </nav>
       {/* Phones only: the menu button sits outside the pill. */}
       <button

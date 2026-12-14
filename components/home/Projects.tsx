@@ -59,10 +59,10 @@ const PROJECTS: Project[] = [
     visual: (
       <>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="home-projects__bg" src="/assets/home/project-delegated-bg.jpg" alt="" loading="lazy" />
+        <img className="home-projects__bg" src="/assets/home/project-delegated-bg.jpg" alt="" />
         <span className="home-projects__photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/home/project-delegated-self.jpg" alt="" loading="lazy" />
+          <img src="/assets/home/project-delegated-self.jpg" alt="" />
         </span>
       </>
     ),

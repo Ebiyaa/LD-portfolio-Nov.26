@@ -82,7 +82,10 @@ export default function Reveal() {
       return;
     }
 
-    const scrollDriven = CSS.supports("animation-timeline: view()");
+    // Scroll-linked snippets only in Chromium: Safari's newer support can leave images and videos
+    // stuck invisible. Safari and Firefox get the one-off fade-in instead.
+    const isChromium = /\b(Chrome|Chromium|Edg)\//.test(navigator.userAgent) && !/\bCriOS\//.test(navigator.userAgent);
+    const scrollDriven = isChromium && CSS.supports("animation-timeline: view()");
     const roots = document.querySelectorAll(SCOPE);
     const targets = [...roots].flatMap((root) => collect(root, scrollDriven));
     for (const { el } of targets) el.dataset.reveal = "hidden";

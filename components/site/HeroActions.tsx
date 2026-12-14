@@ -1,8 +1,9 @@
 import { LINKS } from "@/lib/links";
+import ConnectLink from "./ConnectLink";
 import "./hero-actions.css";
 
 /**
- * "Download my CV" + "Connect" (emails Ebi-Yaa) buttons (Home and About heroes). The "4+ years in UX design" badge is
+ * "Download my CV" + "Connect" buttons (Home and About heroes); Connect: see ConnectLink. The "4+ years in UX design" badge is
  * off in the current Figma for both pages; pass `showRating` to bring it back.
  */
 export default function HeroActions({
@@ -21,9 +22,7 @@ export default function HeroActions({
         >
           Download my CV
         </a>
-        <a className="btn btn--outline" href={LINKS.email.href}>
-          Connect
-        </a>
+        <ConnectLink className="btn btn--outline" />
       </div>
       {showRating && (
         <div className="hero-actions__rating">

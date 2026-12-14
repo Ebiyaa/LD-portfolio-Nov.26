@@ -61,13 +61,13 @@
   line-height: normal;
 }
 
-/* Right column: an 856-wide visual (radius 8): 856 × 694.34, or 856 × 481 for WeWire. */
+/* Right column: an 856 × 481 visual (radius 8), the same for every project. */
 .home-projects__visual {
-  --stage-h: 694.34px;
+  --stage-h: 481px;
   position: relative;
   flex: 1 0 0;
   min-width: 1px;
-  aspect-ratio: 856 / 694.34;
+  aspect-ratio: 856 / 481;
   overflow: clip;
   border-radius: 8px;
   background: var(--rule);
@@ -82,15 +82,6 @@
 .home-projects__row:hover .home-projects__media,
 .home-projects__row:focus-visible .home-projects__media {
   transform: scale(1.025);
-}
-.home-projects__visual--wewire {
-  --stage-h: 481px;
-  aspect-ratio: 856 / 481;
-}
-/* Tokenized Trade Finance: the WeWire Invest demo recording, 16:9 like the WeWire row. */
-.home-projects__visual--trade {
-  --stage-h: 481px;
-  aspect-ratio: 856 / 481;
 }
 
 /* Fixed Figma-size stage, scaled to the column: scale = column width / 856px. */
@@ -123,13 +114,14 @@
   border-radius: 0;
 }
 
-/* The Delegated Self film still: 693 × 406.41, radius 10. */
+/* The Delegated Self film still, centred on its gradient: scaled down from Figma's 693 × 406.41
+   so the card matches the other projects' 481px height. Radius 10. */
 .home-projects__photo {
   position: absolute;
-  left: calc(50% + 0.5px);
-  top: calc(50% - 0.11px);
-  width: 693px;
-  height: 406.409px;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 375.33px;
   overflow: hidden;
   border-radius: 10px;
   translate: -50% -50%;
