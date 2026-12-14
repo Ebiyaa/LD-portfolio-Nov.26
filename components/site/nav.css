@@ -107,61 +107,60 @@
   white-space: nowrap;
 }
 
-/* Desktop: the menu wrapper is invisible to layout, the links sit inline and there is no toggle. */
+/* Desktop: the menu wrapper is invisible to layout, the links sit inline and there is no menu button. */
 .nav__menu {
   display: contents;
 }
-.nav__toggle,
-.nav__menu-connect {
+.nav__toggle {
   display: none;
 }
 
-/* ---------- Phones: full-width bar with a menu button; the links drop down inside the pill ---------- */
+/* ---------- Phones: full-width bar, a round menu button beside it, the links drop down below ---------- */
 @media (max-width: 640px) {
   .nav {
+    gap: 8px;
     padding: 0 var(--gutter);
   }
   .nav__pill {
-    flex-wrap: wrap;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     gap: 8px;
-    border-radius: 24px;
   }
   .nav__avatar {
+    min-width: 0;
     margin-right: auto;
   }
   .nav__name {
     display: inline;
-  }
-  /* The green Connect pill gives way to the menu button, styled the same; Connect moves into the list. */
-  .nav__cta {
-    display: none;
-  }
-  .nav__menu-connect {
-    display: list-item;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
+  /* Same height as the pill (40px button + 4px padding top and bottom), same card and shadow. */
   .nav__toggle {
+    pointer-events: auto;
     flex: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    width: 56px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     padding: 0;
     border: 0;
-    border-radius: 93px;
-    background: var(--btn-dark);
-    outline: 1px solid var(--btn-ring);
-    outline-offset: -1px;
-    color: var(--btn-text);
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--pill-border),
+      0 6.383px 11.489px -0.375px rgba(0, 0, 0, 0.04),
+      0 20px 36px -0.5px rgba(0, 0, 0, 0.09);
+    color: var(--ink);
     cursor: pointer;
   }
   .nav__toggle-bar {
     display: block;
-    width: 16px;
+    width: 18px;
     height: 1.5px;
     border-radius: 1px;
     background: currentColor;
@@ -174,37 +173,65 @@
     transform: translateY(-3.75px) rotate(-45deg);
   }
 
-  /* The link list takes its own full-width row and slides open (0fr → 1fr). */
+  /* The links: a card below the bar, as wide as the bar and the button together. */
   .nav__menu {
-    order: 3;
-    display: grid;
-    grid-template-rows: 0fr;
-    flex-basis: 100%;
-    transition: grid-template-rows 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    position: absolute;
+    top: calc(100% + 8px);
+    left: var(--gutter);
+    right: var(--gutter);
+    display: block;
+    padding: 8px;
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--pill-border),
+      0 6.383px 11.489px -0.375px rgba(0, 0, 0, 0.04),
+      0 20px 36px -0.5px rgba(0, 0, 0, 0.09);
+    opacity: 0;
+    transform: translateY(-8px);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+      visibility 0s 0.25s;
   }
   .nav--open .nav__menu {
-    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+      visibility 0s;
   }
   .nav__items {
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    min-height: 0;
-    overflow: hidden;
-    visibility: hidden;
-    transition: visibility 0s 0.3s;
   }
-  .nav--open .nav__items {
-    visibility: visible;
-    transition: visibility 0s;
+  /* Every row starts at the same left edge (20px in from the card), with dividers inset to match. */
+  .nav__items li {
+    margin: 0 12px;
+  }
+  .nav__items li + li {
+    border-top: 1px solid var(--pill-border);
   }
   .nav__item {
-    padding: 14px 12px;
+    padding: 14px 0;
     font-size: 20px;
     line-height: 26px;
   }
-  .nav__items li + li .nav__item {
-    border-top: 1px solid var(--pill-border);
+}
+
+/* Very narrow phones: a slimmer Connect button and name so everything fits on one line. */
+@media (max-width: 360px) {
+  .nav__cta {
+    padding: 0 14px;
+  }
+  .nav__name {
+    font-size: 14px;
   }
 }
 

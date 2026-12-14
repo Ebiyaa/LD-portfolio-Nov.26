@@ -1,0 +1,257 @@
+/* Tokenized Trade Finance case study (Figma 319:38384). Shared layout lives in
+   components/case-study/case-study.css; colours come from the theme tokens in app/globals.css so both
+   themes work. Pictures (post screenshots, product exports) are files in public/assets/trade-finance/. */
+.tf-page {
+  --tf-accent: #fd4d01; /* same orange as the TOC marker and WeWire's brand */
+}
+
+/* Header: Figma body copy is 16/22 with 10px between the intro paragraphs; meta columns 40px apart. */
+.tf-page .cs-intro {
+  gap: 10px;
+  line-height: 22px;
+}
+.tf-page .cs-tags {
+  max-width: none;
+}
+.tf-page .cs-meta {
+  gap: 24px 40px;
+}
+.tf-page .cs-meta__item:nth-child(4) {
+  width: 244px; /* "Team" wraps onto three lines, as in Figma */
+}
+.tf-page .cs-section__title {
+  line-height: 24px;
+}
+.tf-page .cs-section__body strong {
+  font-weight: 600;
+}
+
+/* "How might we …" (Figma: SemiBold, 571px wide) */
+.tf-hmw {
+  max-width: 571px;
+  font-weight: 600;
+}
+
+/* Sub-heading inside Design solution: one SemiBold sentence, then regular copy (17/22) */
+.tf-sub {
+  max-width: 528px;
+  font-size: 17px;
+  line-height: 22px;
+  letter-spacing: -0.255px;
+}
+.tf-sub--narrow {
+  max-width: 512px;
+}
+
+/* ---------- Pictures ---------- */
+.tf-slot__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Two pictures side by side, top-aligned (posts, platform screens). */
+.tf-posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.tf-posts--problem {
+  grid-template-columns: minmax(0, 486fr) minmax(0, 517fr); /* Figma: 486 fixed + the rest */
+}
+
+/* ---------- Stat cards (Figma "TF / Stat") ---------- */
+.tf-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+  margin: 0;
+}
+.tf-stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: 8px;
+}
+.tf-stat dt {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.21px;
+  color: var(--muted);
+}
+.tf-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: -0.72px;
+  color: var(--ink);
+}
+.tf-stats--outcomes dd {
+  font-size: 40px;
+  letter-spacing: -0.8px;
+}
+.tf-stat small {
+  font-size: 24px;
+  line-height: 0; /* keep the 44px line box with the smaller unit on the same baseline */
+}
+
+/* ---------- User cards (Figma "TF / Card": white, 5px orange left border) ---------- */
+.tf-users {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tf-user {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 187px;
+  padding: 24px 20px;
+  background: var(--surface);
+  border-left: 5px solid var(--tf-accent);
+}
+.tf-user__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: normal;
+  color: var(--ink);
+}
+.tf-user__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 418px;
+}
+.tf-user__question {
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.32px;
+}
+
+/* ---------- Deal lifecycle diagram ---------- */
+.tf-lifecycle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding-top: 8px;
+}
+.tf-lifecycle__title {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.24px;
+  color: var(--ink);
+}
+.tf-lifecycle__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Principles (one Figma text box: intro line + numbered list) ---------- */
+.tf-principles ol {
+  margin: 0;
+  padding-left: 24px;
+  list-style: decimal;
+}
+.tf-principles li::marker {
+  font-weight: 700;
+}
+.tf-page .tf-principles strong {
+  font-weight: 700;
+}
+
+/* ---------- Mobile app screens on the photo (Figma 319:38925: 1019 × 600) ---------- */
+.tf-phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 1.57%; /* 16px at 1019 */
+  aspect-ratio: 1019 / 600;
+  margin: 0;
+  /* Phones are 220 × 500 at 1019 wide: 47px in from the left, 50px from the top. */
+  padding: 4.94% 4.71% 0 4.61%;
+  overflow: hidden;
+  list-style: none;
+  border-radius: 8px;
+  background: #5f6238 url("/assets/trade-finance/mobile-bg.jpg") center 56% / cover no-repeat;
+}
+.tf-phone {
+  min-width: 0;
+}
+.tf-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8% / 3.5%; /* the phone frame's ~18px corner */
+}
+
+/* Platform screens have rounded corners like the photo block. */
+.tf-page #design-solution .tf-posts .tf-slot__img {
+  border-radius: 8px;
+}
+
+/* ---------- What I learned (Figma: 16px number column, 10px gaps) ---------- */
+.tf-learned {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: tf-learned;
+}
+.tf-learned li {
+  position: relative;
+  padding-left: 26px;
+  counter-increment: tf-learned;
+}
+.tf-learned li::before {
+  content: counter(tf-learned) ".";
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .tf-posts,
+  .tf-posts--problem,
+  .tf-users,
+  .tf-stats {
+    grid-template-columns: 1fr;
+  }
+  .tf-user {
+    min-height: 0;
+  }
+  /* Phones: 2 × 2 on the photo, no fixed aspect ratio */
+  .tf-phones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    aspect-ratio: auto;
+    gap: 20px 16px;
+    padding: 24px 16px;
+  }
+  /* The diagram keeps a readable size and scrolls sideways inside its own box. */
+  .tf-lifecycle__scroller {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tf-lifecycle__img {
+    width: 680px;
+    max-width: none;
+  }
+}

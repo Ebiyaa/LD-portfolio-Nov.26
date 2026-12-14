@@ -16,7 +16,7 @@ export default function SmoothScroll() {
 
     const start = () => {
       if (lenis || media.matches) return;
-      // `anchors` eases in-page links such as the nav's "Connect" (#connect).
+      // `anchors` eases in-page links, such as the case-study contents lists.
       lenis = new Lenis({ autoRaf: true, lerp: 0.1, anchors: true });
       setLenis(lenis);
     };

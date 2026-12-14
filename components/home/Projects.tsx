@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CaseStudyVideo from "@/components/case-study/CaseStudyVideo";
+import CaseStudyCursor from "./CaseStudyCursor";
 import "./projects.css";
 
 type Project = {
@@ -9,7 +10,7 @@ type Project = {
   href: string;
   label: string;
   /** Visual stage modifier: sets the stage height (projects.css). */
-  stage: "wewire" | "delegated";
+  stage: "wewire" | "trade" | "delegated";
   visual: React.ReactNode;
 };
 
@@ -66,6 +67,28 @@ const PROJECTS: Project[] = [
       </>
     ),
   },
+  {
+    title: "Tokenized Trade Finance",
+    description:
+      "Designing WeWire Invest, where businesses raise working capital against real trade deals and everyday people fund them. Our first deal was fully funded by 46 investors in 7 days.",
+    tags: ["Fintech", "Tokenization", "Trade Finance", "Mobile App", "B2B Web Platform", "Regulated Products"],
+    href: "/tokenized-trade-finance",
+    label: "Walkthrough of WeWire Invest",
+    stage: "trade",
+    visual: (
+      // The WeWire Invest demo (public/assets/trade-finance/invest.mp4, also on the case study page).
+      // No play/pause button: the whole row is a link, so it just plays while on screen.
+      <CaseStudyVideo
+        src="/assets/trade-finance/invest.mp4"
+        poster="/assets/trade-finance/invest.jpg"
+        label="Walkthrough of WeWire Invest"
+        width={1600}
+        height={900}
+        controls={false}
+        className="home-projects__video"
+      />
+    ),
+  },
 ];
 
 function ProjectBody({ project }: { project: Project }) {
@@ -86,6 +109,7 @@ function ProjectBody({ project }: { project: Project }) {
         className={`home-projects__visual home-projects__visual--${project.stage}`}
         role="img"
         aria-label={project.label}
+        data-case-study-cursor
       >
         <div className="home-projects__media" aria-hidden="true">
           <div className="home-projects__stage">{project.visual}</div>
@@ -95,7 +119,7 @@ function ProjectBody({ project }: { project: Project }) {
   );
 }
 
-/** Home projects list (Figma 271:38231): two linked rows. */
+/** Home projects list (Figma 271:38231): linked case-study rows; over a project's video or card the cursor becomes a "Read Case Study" pill. */
 export default function Projects() {
   return (
     <section className="home-projects container" aria-labelledby="home-projects-heading">
@@ -107,6 +131,7 @@ export default function Projects() {
           <ProjectBody project={project} />
         </Link>
       ))}
+      <CaseStudyCursor />
     </section>
   );
 }
