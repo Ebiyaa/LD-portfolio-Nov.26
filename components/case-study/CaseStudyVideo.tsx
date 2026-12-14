@@ -28,9 +28,6 @@ type Props = {
   controls?: boolean;
 };
 
-/** HTMLMediaElement.NETWORK_NO_SOURCE: no usable source (e.g. the file 404s). */
-const NETWORK_NO_SOURCE = 3;
-
 export default function CaseStudyVideo({
   src,
   poster,
@@ -66,8 +63,10 @@ export default function CaseStudyVideo({
     prepareInlineVideo(video); // iPhones need the muted attribute to autoplay
     applyPlaybackRate(video); // site-wide speed (lib/video.ts)
 
-    // The error event may have fired before hydration, so check the state as well as listening.
-    if (video.error || video.networkState === NETWORK_NO_SOURCE) {
+    // The error event may have fired before hydration, so check for an error as well as listening.
+    // Not networkState: a video just added by a page change reports NETWORK_NO_SOURCE while the
+    // browser is still picking its file (Safari), which used to blank the Home videos on return.
+    if (video.error) {
       setFailed(true);
       return;
     }

@@ -17,11 +17,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 // Serif used inside the WeWire app mockups. Figma: "Fraunces SuperSoft 28pt" (SOFT 100, opsz 28).
 const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable: "--font-fraunces" });
 
-// Title, description and share card match ebi-yaa.com. Icons and the share image are file
-// conventions in app/ (favicon.ico, icon1/2.png, apple-icon.png, opengraph-/twitter-image.png).
+// Title and description shown in search results and link previews. Icons and the share image are
+// file conventions (public/favicon.ico, app/icon1/2.png, apple-icon.png, opengraph-/twitter-image.jpg).
 const TITLE = "Ebi-Yaa Kwaw | UX & Product Designer";
 const DESCRIPTION =
-  "Ebi-Yaa Kwaw - UX & product designer based in Limerick, Ireland, designing intuitive digital products for fintech and product teams.";
+  "UX & Product Designer | Fintech | From OTC desk to a $3B+ payments platform | Researching how AI agents will hold financial agency | MSc Interaction & Experience Design";
 
 export const metadata: Metadata = {
   // Share images need absolute URLs; this is the live domain.
