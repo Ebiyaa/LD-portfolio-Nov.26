@@ -35,7 +35,7 @@ export default function ArticleHeader() {
         <div className="ln-byline__author">
           <span className="ln-byline__avatar">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/shared/avatar.png" alt="" width={32} height={32} />
+            <img src="/assets/shared/avatar.jpg" alt="" width={32} height={32} />
           </span>
           <span className="ln-byline__name">Ebi-Yaa Kwaw</span>
         </div>

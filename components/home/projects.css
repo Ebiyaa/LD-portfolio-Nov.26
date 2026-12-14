@@ -63,15 +63,13 @@
 
 /* Right column: an 856 × 481 visual (radius 8), the same for every project. */
 .home-projects__visual {
-  --stage-h: 481px;
   position: relative;
   flex: 1 0 0;
   min-width: 1px;
   aspect-ratio: 856 / 481;
-  overflow: clip;
+  overflow: hidden;
   border-radius: 8px;
   background: var(--rule);
-  container-type: inline-size;
 }
 
 .home-projects__media {
@@ -84,18 +82,7 @@
   transform: scale(1.025);
 }
 
-/* Fixed Figma-size stage, scaled to the column: scale = column width / 856px. */
-.home-projects__stage {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 856px;
-  height: var(--stage-h);
-  transform-origin: 0 0;
-  scale: tan(atan2(100cqw, 856px));
-}
-
-/* Full-stage background: the Delegated Self gradient (pre-rotated). */
+/* Full-box background: the Delegated Self gradient (pre-rotated). */
 .home-projects__bg {
   position: absolute;
   inset: 0;
@@ -114,14 +101,14 @@
   border-radius: 0;
 }
 
-/* The Delegated Self film still, centred on its gradient: scaled down from Figma's 693 × 406.41
-   so the card matches the other projects' 481px height. Radius 10. */
+/* The Delegated Self film still, centred on its gradient: 640 × 375.33 of the 856 × 481 box
+   (in percentages, so it scales with the card without any CSS maths Safari might trip on). Radius 10. */
 .home-projects__photo {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 640px;
-  height: 375.33px;
+  width: 74.766%;
+  height: 78.031%;
   overflow: hidden;
   border-radius: 10px;
   translate: -50% -50%;

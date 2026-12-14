@@ -19,9 +19,9 @@ const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "opsz"], variable
 
 // Title, description and share card match ebi-yaa.com. Icons and the share image are file
 // conventions in app/ (favicon.ico, icon1/2.png, apple-icon.png, opengraph-/twitter-image.png).
-const TITLE = "Ebi-Yaa Kwaw | UX & Interaction Designer";
+const TITLE = "Ebi-Yaa Kwaw | UX & Product Designer";
 const DESCRIPTION =
-  "Ebi-Yaa Kwaw - UX & interaction designer based in Limerick, Ireland, designing intuitive digital products for fintech and product teams.";
+  "Ebi-Yaa Kwaw - UX & product designer based in Limerick, Ireland, designing intuitive digital products for fintech and product teams.";
 
 export const metadata: Metadata = {
   // Share images need absolute URLs; this is the live domain.

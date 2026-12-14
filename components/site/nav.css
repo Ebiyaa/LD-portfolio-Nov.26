@@ -43,9 +43,8 @@
 }
 .nav__avatar-img img {
   width: 100%;
-  height: 177.78%;
+  height: 100%;
   max-width: none;
-  margin-top: -19.79%;
   object-fit: cover;
 }
 /* Full name beside the avatar: phones only. */

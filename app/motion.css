@@ -20,6 +20,10 @@ html[data-reveal-pending] :is(main, #connect) :is(h1, h2, h3, p, li, .hero-actio
   translate: 0 20px;
   filter: blur(8px);
 }
+/* Safari can leave a video blank inside a blurred parent: fade and rise only. */
+[data-reveal="hidden"]:has(video) {
+  filter: none;
+}
 
 /* ---------- Design snippets: settle into place as they scroll in ---------- */
 

@@ -48,7 +48,7 @@ export default function Nav() {
         <Link href="/" className="nav__avatar" aria-label="Ebi-Yaa Kwaw, home" onClick={close}>
           <span className="nav__avatar-img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/shared/avatar.png" alt="" width={40} height={40} />
+            <img src="/assets/shared/avatar.jpg" alt="" width={40} height={40} />
           </span>
           <span className="nav__name" aria-hidden="true">
             Ebi-Yaa Kwaw

@@ -17,7 +17,7 @@ export default function Hero() {
             <span className="home-hero__name">
               <span className="home-hero__avatar">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/shared/avatar.png" alt="" width={62} height={62} />
+                <img src="/assets/shared/avatar.jpg" alt="" width={62} height={62} />
               </span>
               <span className="home-hero__pill">Ebi-Yaa Kwaw</span>
               {/* "Read my story" tag, hidden for now; uncomment to bring it back.
@@ -29,7 +29,7 @@ export default function Hero() {
             </span>
           </span>
           <span className="home-hero__line">
-            <span className="home-hero__pill">UX &amp; Interaction Designer</span>
+            <span className="home-hero__pill">UX &amp; Product Designer</span>
           </span>
         </h1>
         <p className="home-hero__intro">

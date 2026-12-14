@@ -14,7 +14,7 @@ export default function AboutHero() {
           </p>
         </div>
         <p className="about-hero__intro">
-          UX &amp; interaction designer based in Ireland, with 4 years of experience.
+          UX &amp; product designer based in Ireland, with 4 years of experience.
           <br />I specialize in delivering end-to-end customer platforms and internal tools across different industries.
           Working with software agencies and product-led companies, I have learned to combine deep expertise in fintech
           with a broad understanding of various topics, helping me balance specialization with collaboration.

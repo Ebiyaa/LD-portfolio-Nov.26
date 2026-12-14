@@ -14,7 +14,7 @@ export type LinkSpec = {
 };
 
 export const PLACEHOLDER = "#";
-export const DEFAULT_PREVIEW = "/assets/shared/avatar.png";
+export const DEFAULT_PREVIEW = "/assets/shared/avatar.jpg";
 
 export const LINKS = {
   // Home hero
