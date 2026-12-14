@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Geist, Inter, Inter_Tight } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/site/Nav";
 import TopBlur from "@/components/site/TopBlur";
 import Footer from "@/components/site/Footer";
@@ -58,6 +59,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeToggle />
         <SmoothScroll />
         <Reveal />
+        {/* Vercel Web Analytics: cookie-free page views. Only reports on Vercel deployments. */}
+        <Analytics />
       </body>
     </html>
   );
